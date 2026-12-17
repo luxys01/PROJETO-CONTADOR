@@ -762,6 +762,29 @@
       </div>
 
       <div id="purchaseDiagnosisBox" class="alert-box safe">
+        <div class="add-item-box" style="margin-bottom: 16px;">
+  <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px; color:#93c5fd;">
+    🧪 Simulador Rápido: "Posso passar isso no cartão?"
+  </div>
+  <div class="form-grid" style="margin-bottom:8px;">
+    <input type="text" id="simBuyDesc" placeholder="Ex.: Placa de vídeo / Teclado / Extra" />
+    <div class="price-wrap">
+      <span>R$</span>
+      <input type="text" inputmode="decimal" id="simBuyAmount" placeholder="0,00" oninput="runQuickBuySim()" />
+    </div>
+    <select id="simBuyInstallments" onchange="runQuickBuySim()">
+      <option value="1">À vista (1x)</option>
+      <option value="3">3x</option>
+      <option value="5">5x</option>
+      <option value="6">6x</option>
+      <option value="10">10x</option>
+      <option value="12" selected>12x</option>
+    </select>
+  </div>
+  <div id="simBuyResult" style="font-size:0.84rem; color:var(--muted);">
+    Digite um valor acima para simular o impacto no limite e nas parcelas.
+  </div>
+</div>
         <div class="alert-title" id="purchaseDiagTitle">Diagnóstico do Mês de Compra</div>
         <div id="purchaseDiagBody"></div>
       </div>
@@ -974,6 +997,28 @@
 </div>
 
 <script type="module">
+  window.runQuickBuySim = function() {
+  const amt = parseBRL(document.getElementById('simBuyAmount')?.value || 0);
+  const parc = parseInt(document.getElementById('simBuyInstallments')?.value || 12, 10);
+  const out = document.getElementById('simBuyResult');
+  if (!out) return;
+
+  if (amt <= 0) {
+    out.innerHTML = 'Digite um valor acima para simular o impacto no limite e nas parcelas.';
+    return;
+  }
+
+  const perMonth = amt / parc;
+  const cardRemainingToBuy = state.parts.filter(p => p.method === 'cartao' && !p.bought).reduce((s, p) => s + p.price, 0);
+  const billsAfter = state.existingBills.filter(b => b.monthId > state.purchaseMonthId).reduce((s, b) => s + b.amount, 0);
+  const freeLimit = Math.max(0, state.totalCardLimit - billsAfter - cardRemainingToBuy);
+
+  if (amt > freeLimit) {
+    out.innerHTML = `<span class="badge red">❌ Estoura o limite livre</span> Faltam <strong>${formatBRL(amt - freeLimit)}</strong> de limite disponível (${parc}x de <strong>${formatBRL(perMonth)}</strong>).`;
+  } else {
+    out.innerHTML = `<span class="badge green">✅ Cabe no limite</span> Sobra <strong>${formatBRL(freeLimit - amt)}</strong> de limite livre • ${parc}x de <strong>${formatBRL(perMonth)}</strong>.`;
+  }
+};
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -1876,7 +1921,9 @@
 
     const wasteItems = state.expenses.filter(x => x.type === 'inutil');
     const wasteAlert = document.getElementById('wasteAlert');
-    if (wasteExp > 0) {
+    if (wasteExp > 0) { const pctParcel = baseVal > 0 ? ((wasteExp / baseVal) * 100).toFixed(0) : 0;
+document.getElementById('wasteAlertBody').innerHTML =
+  `Você queimou <strong>${formatBRL(wasteExp)}</strong> em gastos inúteis — isso equivale a <strong>${pctParcel}%</strong> de uma parcela base do PC (${formatBRL(baseVal)}).`;
       const maxLevel = Math.max(...wasteItems.map(w => w.uselessLevel || 1));
       wasteAlert.classList.add('show');
       document.getElementById('wasteAlertTitle').textContent =

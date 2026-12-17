@@ -10,89 +10,91 @@
   <style>
     :root {
       --bg: #060913;
-      --surface: rgba(15, 23, 42, 0.72);
+      --bg-glow: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 40%),
+                 radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.10), transparent 35%);
+      --surface: rgba(15, 23, 42, 0.78);
       --surface-solid: #0f172a;
-      --surface-2: rgba(30, 41, 59, 0.62);
+      --surface-2: rgba(30, 41, 59, 0.65);
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(148, 163, 184, 0.28);
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-bg: rgba(16, 185, 129, 0.15);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.16);
       --purple: #8b5cf6;
+      --purple-bg: rgba(139, 92, 246, 0.16);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.16);
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
       --radius: 16px;
-      --blur: blur(16px);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 36%),
-        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 40%),
-        var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
-      padding: 16px;
-      min-height: 100vh;
+      padding: 18px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container { max-width: 1180px; margin: 0 auto; }
 
-    .glass {
-      background: var(--surface);
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
-    }
-
     header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
-      padding: 16px 20px;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 50;
     }
 
+    .header-center { text-align: center; flex: 1; }
     header h1 {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      display: flex;
+      background: linear-gradient(90deg, #f8fafc, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
-
-    header p { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    header p { color: var(--muted); font-size: 0.82rem; font-weight: 500; margin-top: 2px; }
 
     .sync-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
+      gap: 5px;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
+      -webkit-text-fill-color: initial;
     }
-    .sync-badge.online { color: var(--green); border-color: rgba(16,185,129,0.45); background: var(--green-bg); }
-    .sync-badge.saving { color: var(--amber); border-color: rgba(245,158,11,0.45); background: var(--amber-bg); }
+    .sync-badge.online { color: #34d399; border-color: rgba(16,185,129,0.45); background: var(--green-bg); }
+    .sync-badge.saving { color: #fbbf24; border-color: rgba(245,158,11,0.45); background: var(--amber-bg); }
     .sync-badge.error { color: #fca5a5; border-color: rgba(239,68,68,0.45); background: var(--red-bg); }
 
     button {
@@ -100,130 +102,211 @@
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-size: 0.84rem;
       font-weight: 600;
-      transition: 0.16s ease;
+      transition: all 0.18s ease;
     }
-    button:hover { filter: brightness(1.16); transform: translateY(-1px); }
-    button.primary { background: linear-gradient(135deg, #3b82f6, #2563eb); border-color: rgba(59,130,246,0.5); color: #fff; }
-    button.success { background: linear-gradient(135deg, #10b981, #059669); border-color: rgba(16,185,129,0.5); color: #052e16; font-weight: 700; }
-    button.amber { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: rgba(245,158,11,0.5); color: #1c1917; font-weight: 700; }
-    button.danger { background: var(--red-bg); border-color: rgba(239,68,68,0.35); color: #fca5a5; padding: 6px 10px; font-size: 0.78rem; }
+    button:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.3); }
+    button:active { transform: translateY(0); }
+    button.primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    button.success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    button.purple {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      border-color: transparent;
+      color: #fff;
+    }
+    button.danger {
+      background: var(--red-bg);
+      border-color: rgba(239,68,68,0.35);
+      color: #fca5a5;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
     button.chip-btn {
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.8);
       border: 1px dashed var(--border-strong);
       font-size: 0.78rem;
-      padding: 5px 10px;
+      padding: 6px 11px;
       color: #cbd5e1;
+      border-radius: 999px;
     }
-    button.chip-btn:hover { border-color: var(--blue); color: #fff; }
+    button.chip-btn:hover { border-color: var(--blue); color: #fff; background: var(--blue-bg); }
+
+    .menu-wrapper { position: relative; }
+    .hamburger-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 1.15rem;
+      border-radius: 11px;
+      background: rgba(30, 41, 59, 0.9);
+    }
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 48px;
+      left: 0;
+      min-width: 275px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 200;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+    }
+    .menu-dropdown.open { display: block; animation: fadeDown 0.16s ease; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 11px 13px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .menu-item:hover { background: var(--surface-2); color: var(--text); transform: none; }
+    .menu-item.active { background: var(--blue-bg); color: #93c5fd; font-weight: 700; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45), transparent);
+    }
+
+    .kpi-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .kpi-value { font-size: 1.35rem; font-weight: 800; margin-top: 5px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .badge.green { background: var(--green-bg); color: #34d399; }
+    .badge.red { background: var(--red-bg); color: #fca5a5; }
+    .badge.amber { background: var(--amber-bg); color: #fbbf24; }
+    .badge.blue { background: var(--blue-bg); color: #93c5fd; }
+    .badge.purple { background: var(--purple-bg); color: #c4b5fd; }
 
     .alert-box {
       border-radius: var(--radius);
-      padding: 13px 16px;
-      margin-bottom: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
       border: 1px solid;
       display: none;
-      backdrop-filter: var(--blur);
+      backdrop-filter: blur(10px);
     }
     .alert-box.show { display: block; }
     .alert-box.danger { background: var(--red-bg); border-color: rgba(239,68,68,0.5); color: #fecaca; }
     .alert-box.warning { background: var(--amber-bg); border-color: rgba(245,158,11,0.5); color: #fde68a; }
-    .alert-title { font-weight: 800; margin-bottom: 2px; font-size: 0.92rem; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding: 6px;
-    }
-    .tab-btn {
-      flex: 1 1 auto;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      font-size: 0.85rem;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); transform: none; }
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(59,130,246,0.9), rgba(99,102,241,0.9));
-      color: #fff;
-      border-color: rgba(255,255,255,0.18);
-      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
-    }
+    .alert-box.safe { background: var(--green-bg); border-color: rgba(16,185,129,0.45); color: #a7f3d0; display: block; }
+    .alert-title { font-weight: 800; margin-bottom: 4px; font-size: 0.93rem; }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi {
-      padding: 15px 17px;
+    .card {
       background: var(--surface);
-      backdrop-filter: var(--blur);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
-    .kpi-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-    .kpi-value { font-size: 1.42rem; font-weight: 800; margin-top: 4px; }
-    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    .badge.green { background: var(--green-bg); color: var(--green); }
-    .badge.red { background: var(--red-bg); color: #fca5a5; }
-    .badge.amber { background: var(--amber-bg); color: var(--amber); }
-    .badge.blue { background: var(--blue-bg); color: #93c5fd; }
-
-    .card { padding: 18px; margin-bottom: 16px; }
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .card-title { font-size: 1.05rem; font-weight: 700; }
+
+    .card-title { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
 
     .add-item-box {
       background: rgba(6, 9, 19, 0.55);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 15px;
       margin-bottom: 16px;
     }
+
     .add-item-grid {
       display: grid;
-      grid-template-columns: 155px 1fr 125px 150px auto;
-      gap: 8px;
+      grid-template-columns: 165px 1fr 135px 155px auto;
+      gap: 9px;
       align-items: center;
     }
-    @media (max-width: 860px) {
-      .add-item-grid { grid-template-columns: 1fr 1fr; }
-      .add-item-grid input.new-name, .add-item-grid button { grid-column: 1 / -1; }
+
+    .bill-form-grid {
+      display: grid;
+      grid-template-columns: 155px 1fr 140px auto;
+      gap: 9px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .add-item-grid, .bill-form-grid { grid-template-columns: 1fr 1fr; }
+      .add-item-grid input.new-name, .add-item-grid button,
+      .bill-form-grid input.bill-desc, .bill-form-grid button { grid-column: 1 / -1; }
     }
 
     .quick-presets {
@@ -231,199 +314,311 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid rgba(148,163,184,0.12);
+      border-top: 1px solid var(--border);
     }
 
     .part-row {
       display: grid;
-      grid-template-columns: 145px 1fr 125px 145px 110px auto;
-      gap: 8px;
+      grid-template-columns: 120px 155px 1fr 130px 150px auto;
+      gap: 9px;
       align-items: center;
-      padding: 10px 12px;
+      padding: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      margin-bottom: 8px;
-      transition: 0.15s ease;
+      margin-bottom: 9px;
+      transition: all 0.15s ease;
     }
-    .part-row.bought {
-      border-color: rgba(16,185,129,0.4);
-      background: rgba(16,185,129,0.08);
+    .part-row:hover { border-color: var(--border-strong); }
+    .part-row.bought-item {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.10);
     }
-    .part-row.bought input.part-name {
+    .part-row.bought-item input.part-name {
       text-decoration: line-through;
-      color: var(--muted);
+      color: #a7f3d0;
     }
+
+    .bought-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(6, 9, 19, 0.45);
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .part-row.bought-item .bought-check {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+    .bought-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .bill-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 140px auto;
+      gap: 9px;
+      align-items: center;
+      padding: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+    }
+
     @media (max-width: 920px) {
       .part-row { grid-template-columns: 1fr 1fr; }
       .part-row input.part-name { grid-column: 1 / -1; }
+      .bill-row { grid-template-columns: 1fr 1fr; }
+      .bill-row input.bill-desc-edit { grid-column: 1 / -1; }
     }
 
-    .cat-summary-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cat-summary-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
     .cat-pill {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
+      border-radius: 999px;
+      padding: 6px 13px;
       font-size: 0.8rem;
     }
+    .cat-pill.green-pill { border-color: rgba(16,185,129,0.4); background: var(--green-bg); color: #a7f3d0; }
+    .cat-pill.blue-pill { border-color: rgba(59,130,246,0.4); background: var(--blue-bg); color: #bfdbfe; }
+
+    .bills-chart-box {
+      background: rgba(6, 9, 19, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .bills-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+      gap: 8px;
+      align-items: end;
+      margin-top: 14px;
+    }
+
+    .chart-col {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .chart-col:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .chart-col.selected {
+      border: 2px solid var(--blue);
+      background: rgba(59, 130, 246, 0.18);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
+    }
+    .chart-col.buy-target { border-bottom: 3px solid var(--green); }
+
+    .chart-bar-track {
+      width: 100%;
+      height: 86px;
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 3px;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      width: 100%;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      transition: height 0.25s ease;
+      min-height: 4px;
+    }
+    .chart-col.high-bill .chart-bar-fill { background: linear-gradient(180deg, #f87171, #dc2626); }
+    .chart-col.zero-bill .chart-bar-fill { background: var(--border); min-height: 2px; }
+    .chart-val { font-size: 0.72rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .chart-lbl { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .chart-col.selected .chart-lbl { color: #93c5fd; }
 
     input, select {
       width: 100%;
-      background: rgba(6, 9, 19, 0.72);
+      background: rgba(6, 9, 19, 0.75);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.88rem;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      transition: all 0.15s ease;
     }
     input:focus, select:focus {
       outline: none;
       border-color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
     }
 
     .price-wrap { position: relative; display: flex; align-items: center; }
-    .price-wrap span { position: absolute; left: 10px; color: var(--muted); font-size: 0.82rem; pointer-events: none; }
-    .price-wrap input { padding-left: 33px; font-weight: 700; }
-
-    .toggle-label { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; cursor: pointer; }
-    .toggle-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--green); }
+    .price-wrap span {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .price-wrap input { padding-left: 35px; font-weight: 700; }
 
     .vault-tank {
       background: rgba(6, 9, 19, 0.55);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .vault-bar-bg {
       height: 24px;
-      background: rgba(30, 41, 59, 0.8);
+      background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
       display: flex;
-      margin: 10px 0;
+      margin: 12px 0;
       border: 1px solid var(--border);
     }
+
     .vault-seg-net { background: linear-gradient(90deg, #10b981, #34d399); height: 100%; transition: width 0.3s ease; }
-    .vault-seg-pending { background: linear-gradient(90deg, #f59e0b, #fbbf24); height: 100%; transition: width 0.3s ease; }
-    .vault-seg-supply { background: linear-gradient(90deg, #3b82f6, #60a5fa); height: 100%; transition: width 0.3s ease; }
-    .vault-seg-waste { background: linear-gradient(90deg, #ef4444, #f87171); height: 100%; transition: width 0.3s ease; }
+    .vault-seg-expected { background: linear-gradient(90deg, #8b5cf6, #a78bfa); height: 100%; transition: width 0.3s ease; }
+    .vault-seg-supply { background: #3b82f6; height: 100%; transition: width 0.3s ease; }
+    .vault-seg-waste { background: #ef4444; height: 100%; transition: width 0.3s ease; }
 
-    .vault-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .vault-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.81rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .log-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       background: var(--surface-2);
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .log-item.waste-item { border-left: 4px solid var(--red); }
-    .log-item.pending-item { border-left: 4px solid var(--amber); }
+    .log-item.expected-item { border-left: 4px solid var(--purple); }
 
-    .installments-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .installments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+
     .inst-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease;
     }
-    .inst-card.paid { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.09); }
-    .inst-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; font-size: 0.88rem; }
-    .inst-val { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .inst-card:hover { transform: translateY(-2px); }
+    .inst-card.paid { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.08); }
+    .inst-card.zeroed { border-color: var(--green); box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.3); }
+    .inst-card.partial { border-color: rgba(59, 130, 246, 0.55); }
 
-    .table-wrap { overflow-x: auto; }
+    .inst-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.92rem; }
+    .inst-val { font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
+    .inst-breakdown { font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: rgba(6, 9, 19, 0.6); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .pos { color: var(--green); font-weight: 700; }
-    .neg { color: var(--red); font-weight: 700; }
+    .pos { color: #34d399; font-weight: 700; }
+    .neg { color: #f87171; font-weight: 700; }
+    tr.highlight-buy { background: rgba(59, 130, 246, 0.14); }
 
     .toggles-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
-      background: var(--surface-2);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
-    /* Gráfico Interativo */
-    .chart-box {
       background: rgba(6, 9, 19, 0.55);
       border: 1px solid var(--border);
+      padding: 13px 15px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-label { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; cursor: pointer; font-weight: 500; }
+    .toggle-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--blue); }
+
+    .purchase-selector-banner {
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(16,185,129,0.10));
+      border: 1px solid rgba(59,130,246,0.45);
       border-radius: 14px;
-      padding: 18px 14px 12px;
-      overflow-x: auto;
-    }
-    .chart-bars {
+      padding: 15px 18px;
+      margin-bottom: 16px;
       display: flex;
-      align-items: flex-end;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
-      height: 220px;
-      min-width: 620px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    .bar-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      gap: 4px;
+      gap: 12px;
     }
-    .bar-pair {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      width: 100%;
-      justify-content: center;
-      flex: 1;
-    }
-    .bar {
-      width: 14px;
-      border-radius: 5px 5px 0 0;
-      transition: height 0.3s ease;
-      min-height: 2px;
-      position: relative;
-    }
-    .bar.cash { background: linear-gradient(180deg, #10b981, #047857); }
-    .bar.cash.neg { background: linear-gradient(180deg, #ef4444, #991b1b); }
-    .bar.parcel { background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
-    .bar-label { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
-    .bar-val { font-size: 0.65rem; color: #cbd5e1; white-space: nowrap; }
   </style>
 </head>
 <body>
 <div class="container">
-  <header class="glass">
-    <div>
+  <header>
+    <div class="menu-wrapper">
+      <button class="hamburger-btn" onclick="toggleMenu(event)" title="Menu">☰</button>
+      <div id="menuDropdown" class="menu-dropdown">
+        <button class="menu-item active" data-tab="pecas" onclick="selectTabFromMenu('pecas')">1. Peças, Periféricos & Extras</button>
+        <button class="menu-item" data-tab="faturas" onclick="selectTabFromMenu('faturas')">2. Faturas, Gráfico & Mês Compra</button>
+        <button class="menu-item" data-tab="cofre" onclick="selectTabFromMenu('cofre')">3. Cofre Freelancer & Previsto</button>
+        <button class="menu-item" data-tab="parcelas" onclick="selectTabFromMenu('parcelas')">4. As Parcelas (Freela vs. Normal)</button>
+        <button class="menu-item" data-tab="fluxo" onclick="selectTabFromMenu('fluxo')">5. Fluxo de Caixa (2027–2028)</button>
+      </div>
+    </div>
+
+    <div class="header-center">
       <h1>
-        🖥️ Projeto Contador PRO — PC 2027
+        Projeto Contador PRO
         <span id="syncStatus" class="sync-badge">● Conectando...</span>
       </h1>
-      <p>Sincronizado em tempo real (PC ↔ Tablet) • Glassmorphism • Amortização sequencial</p>
+      <p id="currentSectionSubtitle">1. Peças, Periféricos & Extras</p>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button onclick="resetAll()">↺ Restaurar Padrão</button>
+
+    <div>
+      <button onclick="resetAll()" title="Restaurar padrão">↺</button>
     </div>
   </header>
 
@@ -433,58 +628,70 @@
   </div>
 
   <div id="limitAlert" class="alert-box warning">
-    <div class="alert-title">⚠️ Atenção ao Limite de Cartão ou Caixa</div>
+    <div class="alert-title">⚠️ Alerta Anti-Cegueira (Faturas / Limite / Caixa)</div>
     <div id="limitAlertBody"></div>
   </div>
 
-  <nav class="tabs glass">
-    <button class="tab-btn active" onclick="switchTab('pecas', this)">1. Peças & Setup</button>
-    <button class="tab-btn" onclick="switchTab('cofre', this)">2. Cofre Freelancer</button>
-    <button class="tab-btn" onclick="switchTab('parcelas', this)">3. As Parcelas</button>
-    <button class="tab-btn" onclick="switchTab('fluxo', this)">4. Fluxo de Caixa</button>
-    <button class="tab-btn" onclick="switchTab('grafico', this)">5. Gráfico & Resumo</button>
-  </nav>
-
-  <!-- ABA 1: PEÇAS & SETUP (COM KPIs EXCLUSIVOS) -->
-  <div id="tab-pecas" class="tab-panel active">
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Total do Setup (Editável)</div>
-        <div class="price-wrap" style="margin-top:6px;">
-          <span>R$</span>
-          <input type="text" inputmode="decimal" id="totalSetInput" style="font-size:1.18rem; padding-top:6px; padding-bottom:6px;" oninput="handleTotalSetInput(this.value)" onblur="formatTotalSetInput(this)" />
-        </div>
-        <div class="kpi-sub" id="kpiBoughtSub">Já comprado: R$ 0,00</div>
+  <!-- KPIs: visibilidade controlada por aba -->
+  <div class="kpi-grid" id="mainKpiGrid">
+    <div class="kpi" id="card-total-set">
+      <div class="kpi-label">Valor Total do Set</div>
+      <div class="price-wrap" style="margin-top:6px;">
+        <span>R$</span>
+        <input
+          type="text"
+          inputmode="decimal"
+          id="totalSetInput"
+          style="font-size:1.15rem; padding-top:6px; padding-bottom:6px;"
+          oninput="handleTotalSetInput(this.value)"
+          onblur="formatTotalSetInput(this)"
+        />
       </div>
-
-      <div class="kpi">
-        <div class="kpi-label">Restante a Comprar</div>
-        <div class="kpi-value" id="kpiRemainingTotal" style="color:var(--blue);">R$ 2.540,00</div>
-        <div class="kpi-sub" id="kpiSplitSub">PIX: R$ 500,00 | Cartão: R$ 2.040,00</div>
-      </div>
-
-      <div class="kpi">
-        <div class="kpi-label">Parcela Base (Cheia)</div>
-        <div class="kpi-value" id="kpiInstallment">R$ 170,00</div>
-        <div class="kpi-sub" id="kpiInstallmentDiff"><span class="badge blue">Base original: R$ 170,00</span></div>
-      </div>
-
-      <div class="kpi">
-        <div class="kpi-label">Saldo Pós-Quitação (Jan/28)</div>
-        <div class="kpi-value" id="kpiFinalCash">R$ 74,69</div>
-        <div class="kpi-sub" id="kpiMinMonth">Menor caixa: +R$ 32,51</div>
-      </div>
+      <div class="kpi-sub" id="kpiRemainingSub">Falta comprar: R$ 2.540,00</div>
     </div>
 
-    <div class="card glass">
+    <div class="kpi" id="card-bought">
+      <div class="kpi-label">✅ Já Comprado</div>
+      <div class="kpi-value" id="kpiBoughtTotal" style="color: var(--green);">R$ 0,00</div>
+      <div class="kpi-sub" id="kpiBoughtCountSub">0 de 6 itens adquiridos</div>
+    </div>
+
+    <div class="kpi" id="card-pix">
+      <div class="kpi-label">⚡ Total À Vista (PIX)</div>
+      <div class="kpi-value" id="kpiPixTotal" style="color: #34d399;">R$ 500,00</div>
+      <div class="kpi-sub" id="kpiPixSub">A pagar no PIX: R$ 500,00</div>
+    </div>
+
+    <div class="kpi" id="card-parcelado">
+      <div class="kpi-label">💳 Total Parcelado (Cartão)</div>
+      <div class="kpi-value" id="kpiCardTotal" style="color: #93c5fd;">R$ 2.040,00</div>
+      <div class="kpi-sub" id="kpiInstallmentSub">12x de R$ 170,00 • Compra: Jan/27</div>
+    </div>
+
+    <div class="kpi" id="card-cofre">
+      <div class="kpi-label">🏦 Cofre Freela + Previsto</div>
+      <div class="kpi-value" id="kpiVaultTotal" style="color: #c4b5fd;">R$ 0,00</div>
+      <div class="kpi-sub" id="kpiVaultSub">Caixa: R$ 0,00 • Previsto: R$ 0,00</div>
+    </div>
+
+    <div class="kpi" id="card-saldo-final">
+      <div class="kpi-label">Saldo Final Pós-Quitação</div>
+      <div class="kpi-value" id="kpiFinalCash">R$ 74,69</div>
+      <div class="kpi-sub" id="kpiMinMonth">Menor caixa (Fev/27): +R$ 32,51</div>
+    </div>
+  </div>
+
+  <!-- ABA 1: PEÇAS -->
+  <div id="tab-pecas" class="tab-panel active">
+    <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">Lista de Peças, Periféricos & Extras</div>
-          <div style="font-size:0.82rem; color:var(--muted);">Marque <strong>Já comprei</strong> para abater do restante a comprar e recalcular PIX/Cartão.</div>
+          <div class="card-title">Hardware, Periféricos & Extras</div>
+          <div style="font-size:0.82rem; color:var(--muted);">Marque <strong>Já comprei</strong> na esquerda de cada item adquirido, escolha de 5x a 12x no cartão e separe PIX vs. Parcelado.</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <label style="font-size:0.82rem; color:var(--muted);">Parcelar em:</label>
-          <select id="numInstallmentsSelect" style="width:90px;" onchange="changeNumInstallments(this.value)">
+          <label style="font-size:0.82rem; color:var(--muted); font-weight:600;">Parcelar em:</label>
+          <select id="numInstallmentsSelect" style="width:95px; font-weight:700;" onchange="changeNumInstallments(this.value)">
             <option value="5">5x</option>
             <option value="6">6x</option>
             <option value="7">7x</option>
@@ -500,14 +707,16 @@
       <div class="cat-summary-bar" id="catSummaryBar"></div>
 
       <div class="add-item-box">
-        <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:#93c5fd;">+ Adicionar Novo Item ao Setup</div>
+        <div style="font-size:0.84rem; font-weight:700; margin-bottom:9px; color:#93c5fd;">
+          + Adicionar Novo Item ao Setup
+        </div>
         <div class="add-item-grid">
           <select id="newItemCategory">
             <option value="periferico">🖱️ Periférico</option>
             <option value="hardware">🖥️ Hardware / PC</option>
             <option value="extra">🪑 Móvel / Extra</option>
           </select>
-          <input type="text" class="new-name" id="newItemName" placeholder="Ex.: Cadeira, Teclado, SSD..." />
+          <input type="text" class="new-name" id="newItemName" placeholder="Nome do item (Ex.: Cadeira / Teclado)" />
           <div class="price-wrap">
             <span>R$</span>
             <input type="text" inputmode="decimal" id="newItemPrice" placeholder="0,00" />
@@ -520,12 +729,11 @@
         </div>
 
         <div class="quick-presets">
-          <span style="font-size:0.76rem; color:var(--muted);">Atalhos rápidos:</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Atalhos:</span>
           <button class="chip-btn" onclick="quickAddItem('extra', 'Cadeira Escritório / Gamer', 450, 'cartao')">+ Cadeira (R$ 450)</button>
-          <button class="chip-btn" onclick="quickAddItem('periferico', 'Teclado Mecânico', 120, 'pix')">+ Teclado (R$ 120)</button>
-          <button class="chip-btn" onclick="quickAddItem('hardware', 'SSD NVMe 480GB', 220, 'cartao')">+ SSD 480GB (R$ 220)</button>
+          <button class="chip-btn" onclick="quickAddItem('periferico', 'Teclado Mecânico / Membrana', 120, 'pix')">+ Teclado (R$ 120)</button>
+          <button class="chip-btn" onclick="quickAddItem('hardware', 'SSD NVMe / SATA 480GB', 220, 'cartao')">+ SSD 480GB (R$ 220)</button>
           <button class="chip-btn" onclick="quickAddItem('periferico', 'Mousepad Grande', 45, 'pix')">+ Mousepad (R$ 45)</button>
-          <button class="chip-btn" onclick="quickAddItem('extra', 'Filtro de Linha iClamper', 65, 'pix')">+ Filtro de Linha (R$ 65)</button>
         </div>
       </div>
 
@@ -533,83 +741,143 @@
     </div>
   </div>
 
-  <!-- ABA 2: COFRE FREELANCER (COM KPIs EXCLUSIVOS) -->
-  <div id="tab-cofre" class="tab-panel">
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Líquido Guardado (Real)</div>
-        <div class="kpi-value" id="kpiVaultNet" style="color:var(--green);">R$ 0,00</div>
-        <div class="kpi-sub" id="kpiVaultCoverage">Cobre 0,0 parcelas</div>
+  <!-- ABA 2: GRÁFICO DE FATURAS & MÊS DE COMPRA -->
+  <div id="tab-faturas" class="tab-panel">
+    <div class="card">
+      <div class="purchase-selector-banner">
+        <div>
+          <div style="font-weight:800; font-size:0.98rem;">🗓️ Mês Planejado para Comprar o Restante do PC</div>
+          <div style="font-size:0.81rem; color:var(--muted);">Cruza o limite livre e as faturas já comprometidas antes de passar o cartão.</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <select id="purchaseMonthSelect" style="width:185px; font-weight:700;" onchange="changePurchaseMonth(this.value)"></select>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:0.8rem; color:var(--muted);">Limite Cartões:</span>
+            <div class="price-wrap" style="width:120px;">
+              <span>R$</span>
+              <input type="text" inputmode="decimal" id="totalCardLimitInput" oninput="handleSettingNumber('totalCardLimit', this.value)" onblur="formatSettingNumber('totalCardLimit', this)" />
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Previsto a Receber</div>
-        <div class="kpi-value" id="kpiVaultPending" style="color:var(--amber);">R$ 0,00</div>
-        <div class="kpi-sub">Freelas/vendas pendentes</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Insumos / Reinvestimento</div>
-        <div class="kpi-value" id="kpiVaultSupply" style="color:var(--blue);">R$ 0,00</div>
-        <div class="kpi-sub">Capital de giro</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Gastos Inúteis</div>
-        <div class="kpi-value" id="kpiVaultWaste" style="color:var(--red);">R$ 0,00</div>
-        <div class="kpi-sub">Dinheiro que atrasa o PC</div>
-      </div>
-    </div>
 
-    <div class="card glass">
+      <div id="purchaseDiagnosisBox" class="alert-box safe">
+        <div class="alert-title" id="purchaseDiagTitle">Diagnóstico do Mês de Compra</div>
+        <div id="purchaseDiagBody"></div>
+      </div>
+
+      <div class="bills-chart-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">📊 Faturas por Mês (Toque na barra para inspecionar)</div>
+            <div style="font-size:0.79rem; color:var(--muted);">Exibe e edita apenas o mês selecionado.</div>
+          </div>
+          <div class="badge blue" id="selectedMonthBadge">Visualizando: Jan/27</div>
+        </div>
+        <div id="billsChartGrid" class="bills-chart-grid"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <div class="card-title" id="inspectedMonthTitle">Faturas de Jan/27</div>
+          <div style="font-size:0.82rem; color:var(--muted);" id="inspectedMonthSubtotal">Total neste mês: R$ 241,46</div>
+        </div>
+      </div>
+
+      <div class="add-item-box">
+        <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px; color:#93c5fd;" id="addBillMonthTitle">
+          + Adicionar Gasto / Fatura Extra em Jan/27
+        </div>
+        <div class="bill-form-grid">
+          <select id="newBillCard">
+            <option value="BB">🟡 Banco do Brasil</option>
+            <option value="Inter">🟠 Banco Inter</option>
+            <option value="Outro">💳 Outro / Boleto</option>
+          </select>
+          <input type="text" class="bill-desc" id="newBillDesc" placeholder="Descrição (Ex.: Compra extra / Parcela)" />
+          <div class="price-wrap">
+            <span>R$</span>
+            <input type="text" inputmode="decimal" id="newBillAmount" placeholder="0,00" />
+          </div>
+          <button class="primary" onclick="addExistingBill()">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div id="existingBillsList"></div>
+    </div>
+  </div>
+
+  <!-- ABA 3: COFRE FREELANCER & PREVISTO A RECEBER -->
+  <div id="tab-cofre" class="tab-panel">
+    <div class="card">
       <div class="card-header">
-        <div class="card-title">🏦 Cofre Visual do Freelancer & Vendas</div>
-        <label class="toggle-label">
-          <input type="checkbox" id="applyVaultToInstallments" checked onchange="toggleApplyVault(this.checked)" />
-          <span>Abater saldo líquido sequencialmente nas parcelas</span>
-        </label>
+        <div class="card-title">🏦 Cofre Freelancer & Previsto a Receber</div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px;">
+          <label class="toggle-label">
+            <input type="checkbox" id="applyVaultToInstallments" checked onchange="toggleApplyVault(this.checked)" />
+            <span>Abater parcelas c/ saldo em caixa</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="includeExpectedInSimulation" onchange="toggleIncludeExpected(this.checked)" />
+            <span>Simular abatimento c/ previsto a receber</span>
+          </label>
+        </div>
       </div>
 
       <div class="vault-tank">
         <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
           <div>
-            <span style="font-size:0.82rem; color:var(--muted);">Guardado Líquido no Cofre:</span>
+            <span style="font-size:0.82rem; color:var(--muted);">Em Caixa Líquido:</span>
             <strong id="vaultNetBig" style="font-size:1.45rem; color:var(--green); margin-left:6px;">R$ 0,00</strong>
+            <span style="font-size:0.85rem; color:#c4b5fd; margin-left:10px;">+ Previsto: <strong id="vaultExpectedBig">R$ 0,00</strong></span>
           </div>
-          <div id="vaultParcelBadge" class="badge green">0,0 parcelas cobertas</div>
+          <div id="vaultParcelBadge" class="badge green">0 parcelas zeradas</div>
         </div>
 
         <div class="vault-bar-bg">
           <div id="segNet" class="vault-seg-net" style="width:0%"></div>
-          <div id="segPending" class="vault-seg-pending" style="width:0%"></div>
+          <div id="segExpected" class="vault-seg-expected" style="width:0%"></div>
           <div id="segSupply" class="vault-seg-supply" style="width:0%"></div>
           <div id="segWaste" class="vault-seg-waste" style="width:0%"></div>
         </div>
 
         <div class="vault-legend">
-          <span><i class="dot" style="background:var(--green)"></i>Líquido: <strong id="legNet">R$ 0,00</strong></span>
-          <span><i class="dot" style="background:var(--amber)"></i>Previsto: <strong id="legPending">R$ 0,00</strong></span>
+          <span><i class="dot" style="background:var(--green)"></i>Guardado em Caixa: <strong id="legNet">R$ 0,00</strong></span>
+          <span><i class="dot" style="background:var(--purple)"></i>Previsto a Receber: <strong id="legExpected">R$ 0,00</strong></span>
           <span><i class="dot" style="background:var(--blue)"></i>Insumos: <strong id="legSupply">R$ 0,00</strong></span>
           <span><i class="dot" style="background:var(--red)"></i>Inúteis: <strong id="legWaste">R$ 0,00</strong></span>
         </div>
       </div>
 
-      <div style="margin-bottom: 18px;">
-        <div style="font-weight:700; margin-bottom:8px; color:var(--green);">+ Registrar Entrada ou Previsto a Receber</div>
-        <div class="form-grid">
-          <input type="text" id="earnDesc" placeholder="Ex.: Venda de doces / Freela" />
-          <div class="price-wrap">
-            <span>R$</span>
-            <input type="text" inputmode="decimal" id="earnAmount" placeholder="0,00" />
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:14px; margin-bottom:16px;">
+        <div class="add-item-box" style="margin-bottom:0;">
+          <div style="font-weight:700; margin-bottom:8px; color:var(--green); font-size:0.88rem;">+ Dinheiro Já Recebido (Caixa Real)</div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <input type="text" id="earnDesc" placeholder="Ex.: Venda de doces / Freela" />
+            <div class="price-wrap">
+              <span>R$</span>
+              <input type="text" inputmode="decimal" id="earnAmount" placeholder="0,00" />
+            </div>
+            <button class="success" onclick="addEarning()">Guardar no Cofre</button>
           </div>
-          <select id="earnStatus">
-            <option value="recebido">✅ Já recebido (Entra no Cofre)</option>
-            <option value="previsto">⏳ Previsto a receber (Futuro)</option>
-          </select>
-          <button class="success" onclick="addEarning()">Registrar</button>
+        </div>
+
+        <div class="add-item-box" style="margin-bottom:0;">
+          <div style="font-weight:700; margin-bottom:8px; color:#c4b5fd; font-size:0.88rem;">⏳ Previsto a Receber (Encomendas / Freelas)</div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <input type="text" id="expRecDesc" placeholder="Ex.: Encomenda sexta / Freela site" />
+            <div class="price-wrap">
+              <span>R$</span>
+              <input type="text" inputmode="decimal" id="expRecAmount" placeholder="0,00" />
+            </div>
+            <button class="purple" onclick="addExpectedReceivable()">Lançar Previsto</button>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div style="font-weight:700; margin-bottom:8px; color:var(--amber);">- Registrar Gasto (Insumo ou Inútil)</div>
-        <div class="form-grid">
+      <div class="add-item-box" style="margin-bottom:0;">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--amber); font-size:0.88rem;">- Registrar Gasto (Insumo de Trabalho ou Gasto Inútil)</div>
+        <div class="form-grid" style="margin-bottom:0;">
           <input type="text" id="expDesc" placeholder="O que comprou?" />
           <input type="text" id="expReason" placeholder="Motivo do gasto" />
           <div class="price-wrap">
@@ -621,10 +889,10 @@
             <option value="inutil">🚨 Gasto Inútil / Impulso</option>
           </select>
           <select id="expUselessLevel" style="display:none;">
-            <option value="1">Inutilidade 1/5 — Deslize leve</option>
-            <option value="2">Inutilidade 2/5 — Evitável</option>
-            <option value="3" selected>Inutilidade 3/5 — Desnecessário</option>
-            <option value="4">Inutilidade 4/5 — Puro impulso</option>
+            <option value="1">Inutilidade 1/5</option>
+            <option value="2">Inutilidade 2/5</option>
+            <option value="3" selected>Inutilidade 3/5</option>
+            <option value="4">Inutilidade 4/5</option>
             <option value="5">Inutilidade 5/5 — Sabotou o PC!</option>
           </select>
           <button class="primary" onclick="addExpense()">Registrar Gasto</button>
@@ -632,29 +900,33 @@
       </div>
     </div>
 
-    <div class="card glass">
-      <div class="card-header"><div class="card-title">Histórico de Movimentações do Cofre</div></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Movimentações & Previstos a Receber</div>
+      </div>
       <div id="vaultLogsList"></div>
     </div>
   </div>
 
-  <!-- ABA 3: AS PARCELAS (SEM KPIs) -->
+  <!-- ABA 4: AS PARCELAS -->
   <div id="tab-parcelas" class="tab-panel">
-    <div class="card glass">
+    <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">Controle das Parcelas (Amortização Sequencial)</div>
-          <div style="font-size:0.82rem; color:var(--muted);">O saldo líquido do Cofre abate da 1ª parcela em aberto em diante. Defina a fonte de pagamento por parcela.</div>
+          <div class="card-title">Controle das Parcelas (Freela vs. Normal)</div>
+          <div style="font-size:0.82rem; color:var(--muted);">Defina em cada parcela se ela será paga automaticamente, 100% pelo Freelancer ou 100% pelo Salário/Rescisão.</div>
         </div>
       </div>
       <div id="installmentsGrid" class="installments-grid"></div>
     </div>
   </div>
 
-  <!-- ABA 4: FLUXO DE CAIXA (SEM KPIs) -->
+  <!-- ABA 5: FLUXO DE CAIXA -->
   <div id="tab-fluxo" class="tab-panel">
-    <div class="card glass">
-      <div class="card-header"><div class="card-title">Simulador de Caixa Mensal (Jan/2027 a Jan/2028)</div></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Simulador de Caixa Mensal (2027–2028)</div>
+      </div>
 
       <div class="toggles-row">
         <label class="toggle-label">
@@ -663,18 +935,18 @@
         </label>
         <label class="toggle-label">
           <input type="checkbox" id="uberCar" onchange="toggleSetting('uberCar', this.checked)" />
-          <span>Uber de Carro (R$ 60 vs R$ 40)</span>
+          <span>Uber só de Carro (R$ 60/mês)</span>
         </label>
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="font-size:0.82rem; color:var(--muted);">Saldo Inicial:</span>
-          <div class="price-wrap" style="width:118px;">
+          <div class="price-wrap" style="width:120px;">
             <span>R$</span>
             <input type="text" inputmode="decimal" id="initialBalanceInput" oninput="handleSettingNumber('initialBalance', this.value)" onblur="formatSettingNumber('initialBalance', this)" />
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <span style="font-size:0.82rem; color:var(--muted);">Rescisão Mai:</span>
-          <div class="price-wrap" style="width:118px;">
+          <div class="price-wrap" style="width:120px;">
             <span>R$</span>
             <input type="text" inputmode="decimal" id="severanceInput" oninput="handleSettingNumber('severance', this.value)" onblur="formatSettingNumber('severance', this)" />
           </div>
@@ -687,41 +959,16 @@
             <tr>
               <th>Mês</th>
               <th class="num">Entradas</th>
-              <th class="num">Fixos</th>
-              <th class="num">Faturas Ant.</th>
-              <th class="num">PC (PIX/Parc.)</th>
+              <th class="num">Gastos Fixos</th>
+              <th class="num">Faturas Antigas</th>
+              <th class="num">PC (PIX / Bolso)</th>
               <th class="num">Saldo Mês</th>
-              <th class="num">Caixa Acum.</th>
+              <th class="num">Caixa Acumulado</th>
             </tr>
           </thead>
           <tbody id="cashflowBody"></tbody>
         </table>
       </div>
-    </div>
-  </div>
-
-  <!-- ABA 5: GRÁFICO & RESUMO (SEM KPIs) -->
-  <div id="tab-grafico" class="tab-panel">
-    <div class="card glass">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Evolução Mensal: Caixa Acumulado vs Parcela do PC</div>
-          <div style="font-size:0.82rem; color:var(--muted);">Barras verdes representam saldo positivo; vermelhas indicam alerta de caixa negativo.</div>
-        </div>
-        <div class="vault-legend">
-          <span><i class="dot" style="background:var(--green)"></i>Caixa Acumulado</span>
-          <span><i class="dot" style="background:var(--blue)"></i>Saída PC (PIX/Parcela)</span>
-        </div>
-      </div>
-
-      <div class="chart-box">
-        <div class="chart-bars" id="chartBars"></div>
-      </div>
-    </div>
-
-    <div class="card glass">
-      <div class="card-title" style="margin-bottom:10px;">Resumo Executivo</div>
-      <div id="executiveSummary" style="font-size:0.9rem; color:#cbd5e1; display:grid; gap:6px;"></div>
     </div>
   </div>
 </div>
@@ -743,11 +990,71 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const DOC_REF = doc(db, "painel_pc", "estado_principal");
-  const STORAGE_KEY = 'projeto_contador_pro_v6';
+  const STORAGE_KEY = 'painel_contador_pc_2027_v12';
+
+  const TAB_TITLES = {
+    pecas: '1. Peças, Periféricos & Extras',
+    faturas: '2. Faturas, Gráfico & Mês de Compra',
+    cofre: '3. Cofre Freelancer & Previsto a Receber',
+    parcelas: '4. As Parcelas (Freela vs. Normal)',
+    fluxo: '5. Fluxo de Caixa (2027–2028)'
+  };
+
+  const TAB_VISIBLE_CARDS = {
+    pecas: ['card-total-set', 'card-bought', 'card-pix', 'card-parcelado', 'card-cofre', 'card-saldo-final'],
+    faturas: ['card-pix', 'card-parcelado', 'card-saldo-final'],
+    cofre: ['card-pix', 'card-parcelado', 'card-cofre', 'card-saldo-final'],
+    parcelas: ['card-parcelado', 'card-saldo-final'],
+    fluxo: []
+  };
+
+  const TIMELINE_MONTHS = [
+    { id: '2027-01', label: 'Jan/27', salary: 658.75, isEndContract: false },
+    { id: '2027-02', label: 'Fev/27', salary: 658.75, isEndContract: false },
+    { id: '2027-03', label: 'Mar/27', salary: 658.75, isEndContract: false },
+    { id: '2027-04', label: 'Abr/27', salary: 658.75, isEndContract: false },
+    { id: '2027-05', label: 'Mai/27 (Fim Contrato)', salary: 658.75, isEndContract: true },
+    { id: '2027-06', label: 'Jun/27', salary: 0, isEndContract: false },
+    { id: '2027-07', label: 'Jul/27', salary: 0, isEndContract: false },
+    { id: '2027-08', label: 'Ago/27', salary: 0, isEndContract: false },
+    { id: '2027-09', label: 'Set/27', salary: 0, isEndContract: false },
+    { id: '2027-10', label: 'Out/27', salary: 0, isEndContract: false },
+    { id: '2027-11', label: 'Nov/27', salary: 0, isEndContract: false },
+    { id: '2027-12', label: 'Dez/27', salary: 0, isEndContract: false },
+    { id: '2028-01', label: 'Jan/28', salary: 0, isEndContract: false },
+    { id: '2028-02', label: 'Fev/28', salary: 0, isEndContract: false },
+    { id: '2028-03', label: 'Mar/28', salary: 0, isEndContract: false },
+    { id: '2028-04', label: 'Abr/28', salary: 0, isEndContract: false },
+    { id: '2028-05', label: 'Mai/28', salary: 0, isEndContract: false },
+    { id: '2028-06', label: 'Jun/28', salary: 0, isEndContract: false }
+  ];
+
+  const DEFAULT_BILLS = [
+    { id: 'b1', monthId: '2027-01', card: 'BB', desc: 'Fatura BB (vence dia 12)', amount: 161.46 },
+    { id: 'b2', monthId: '2027-01', card: 'Inter', desc: 'Fatura Inter Janeiro', amount: 80.00 },
+    { id: 'b3', monthId: '2027-02', card: 'BB', desc: 'Fatura BB Fevereiro', amount: 64.56 },
+    { id: 'b4', monthId: '2027-02', card: 'Inter', desc: 'Fatura Inter Fevereiro', amount: 158.50 },
+    { id: 'b5', monthId: '2027-03', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b6', monthId: '2027-03', card: 'Inter', desc: 'Fatura Inter Março (25+6,34+13,34+7,47)', amount: 52.15 },
+    { id: 'b7', monthId: '2027-04', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b8', monthId: '2027-04', card: 'Inter', desc: 'Parcela fixa Inter', amount: 24.00 },
+    { id: 'b9', monthId: '2027-05', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b10', monthId: '2027-05', card: 'Inter', desc: 'Parcela fixa Inter', amount: 24.00 },
+    { id: 'b11', monthId: '2027-06', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b12', monthId: '2027-06', card: 'Inter', desc: 'Parcela fixa Inter', amount: 24.00 },
+    { id: 'b13', monthId: '2027-07', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b14', monthId: '2027-07', card: 'Inter', desc: 'Última parcela Inter', amount: 24.00 },
+    { id: 'b15', monthId: '2027-08', card: 'BB', desc: 'Parcela fixa BB', amount: 28.65 },
+    { id: 'b16', monthId: '2027-09', card: 'BB', desc: 'Última parcela BB', amount: 28.65 }
+  ];
 
   const DEFAULT_STATE = {
     numInstallments: 12,
+    purchaseMonthId: '2027-01',
+    inspectedBillMonthId: '2027-01',
+    totalCardLimit: 2500.00,
     applyVaultToInstallments: true,
+    includeExpectedInSimulation: false,
     pauseDisney: false,
     uberCar: false,
     initialBalance: 355.06,
@@ -760,16 +1067,18 @@
       { id: 'p5', category: 'hardware', name: 'Memória RAM 16GB (2x8GB)', price: 290.00, method: 'cartao', bought: false },
       { id: 'p6', category: 'periferico', name: 'Monitor 24" a 27" Full HD', price: 800.00, method: 'cartao', bought: false }
     ],
+    existingBills: DEFAULT_BILLS,
     earnings: [],
+    expectedReceivables: [],
     expenses: [],
     installments: Array.from({ length: 12 }, (_, i) => ({
       index: i + 1,
       paid: false,
-      paidBy: 'salario'
+      payMode: 'auto'
     }))
   };
 
-  let state = loadLocalState();
+  let state = loadState();
   let saveTimer = null;
 
   function setSyncBadge(status, text) {
@@ -779,13 +1088,17 @@
     el.textContent = text;
   }
 
-  function loadLocalState() {
+  function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && Array.isArray(saved.parts)) {
-        saved.parts = saved.parts.map(p => ({ bought: false, ...p }));
-        saved.earnings = (saved.earnings || []).map(e => ({ status: 'recebido', ...e }));
-        return { ...DEFAULT_STATE, ...saved };
+        return {
+          ...DEFAULT_STATE,
+          ...saved,
+          parts: saved.parts.map(p => ({ bought: false, ...p })),
+          existingBills: Array.isArray(saved.existingBills) ? saved.existingBills : JSON.parse(JSON.stringify(DEFAULT_BILLS)),
+          expectedReceivables: Array.isArray(saved.expectedReceivables) ? saved.expectedReceivables : []
+        };
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -798,10 +1111,10 @@
     saveTimer = setTimeout(async () => {
       try {
         await setDoc(DOC_REF, { payload: JSON.stringify(state), updatedAt: Date.now() });
-        setSyncBadge('online', '● Sincronizado na Nuvem');
+        setSyncBadge('online', '● Nuvem OK');
       } catch (err) {
         console.error('Erro Firebase:', err);
-        setSyncBadge('error', '● Erro de Conexão');
+        setSyncBadge('error', '● Offline');
       }
     }, 450);
   }
@@ -814,30 +1127,37 @@
           const remoteState = JSON.parse(data.payload);
           const remoteStr = JSON.stringify(remoteState);
           if (remoteStr !== JSON.stringify(state)) {
-            state = { ...DEFAULT_STATE, ...remoteState };
-            state.parts = (state.parts || []).map(p => ({ bought: false, ...p }));
-            state.earnings = (state.earnings || []).map(e => ({ status: 'recebido', ...e }));
+            state = {
+              ...DEFAULT_STATE,
+              ...remoteState,
+              parts: (remoteState.parts || []).map(p => ({ bought: false, ...p })),
+              existingBills: Array.isArray(remoteState.existingBills) ? remoteState.existingBills : JSON.parse(JSON.stringify(DEFAULT_BILLS)),
+              expectedReceivables: Array.isArray(remoteState.expectedReceivables) ? remoteState.expectedReceivables : []
+            };
             localStorage.setItem(STORAGE_KEY, remoteStr);
             const activeTag = document.activeElement ? document.activeElement.tagName : '';
-            if (activeTag !== 'INPUT') initUI();
+            if (activeTag !== 'INPUT') init();
             else recalculateAll(true);
           }
-          setSyncBadge('online', '● Sincronizado na Nuvem');
+          setSyncBadge('online', '● Nuvem OK');
         } catch (e) {
-          setSyncBadge('error', '● Erro nos dados');
+          setSyncBadge('error', '● Erro dados');
         }
       }
     } else {
       saveState();
     }
-  }, () => setSyncBadge('error', '● Modo Offline'));
+  }, () => setSyncBadge('error', '● Offline'));
 
   function parseBRL(str) {
     if (typeof str === 'number') return isNaN(str) ? 0 : str;
     if (!str) return 0;
     let clean = String(str).replace(/[^\d,.-]/g, '');
-    if (clean.includes(',') && clean.includes('.')) clean = clean.replace(/\./g, '').replace(',', '.');
-    else if (clean.includes(',')) clean = clean.replace(',', '.');
+    if (clean.includes(',') && clean.includes('.')) {
+      clean = clean.replace(/\./g, '').replace(',', '.');
+    } else if (clean.includes(',')) {
+      clean = clean.replace(',', '.');
+    }
     const val = parseFloat(clean);
     return isNaN(val) ? 0 : Math.max(0, val);
   }
@@ -851,52 +1171,277 @@
   }
 
   function escapeHtml(text) {
-    return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  window.switchTab = function(tabId, btn) {
+  window.toggleMenu = function(e) {
+    e.stopPropagation();
+    document.getElementById('menuDropdown').classList.toggle('open');
+  };
+
+  document.addEventListener('click', () => {
+    const dd = document.getElementById('menuDropdown');
+    if (dd) dd.classList.remove('open');
+  });
+
+  window.selectTabFromMenu = function(tabId) {
+    window.switchTab(tabId);
+    document.getElementById('menuDropdown').classList.remove('open');
+  };
+
+  function updateKpiVisibilityForTab(tabId) {
+    const allowed = TAB_VISIBLE_CARDS[tabId] || [];
+    const grid = document.getElementById('mainKpiGrid');
+    const allCardIds = ['card-total-set', 'card-bought', 'card-pix', 'card-parcelado', 'card-cofre', 'card-saldo-final'];
+
+    if (allowed.length === 0) {
+      grid.style.display = 'none';
+      return;
+    }
+
+    grid.style.display = 'grid';
+    allCardIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = allowed.includes(id) ? 'block' : 'none';
+      }
+    });
+  }
+
+  window.switchTab = function(tabId) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.toggle('active', m.dataset.tab === tabId));
     document.getElementById('tab-' + tabId).classList.add('active');
-    btn.classList.add('active');
+    document.getElementById('currentSectionSubtitle').textContent = TAB_TITLES[tabId] || '';
+    updateKpiVisibilityForTab(tabId);
+  };
+
+  function populatePurchaseMonthSelect() {
+    const purchaseSel = document.getElementById('purchaseMonthSelect');
+    purchaseSel.innerHTML = TIMELINE_MONTHS.slice(0, 8).map(m =>
+      `<option value="${m.id}" ${m.id === state.purchaseMonthId ? 'selected' : ''}>Comprar em ${m.label}</option>`
+    ).join('');
+  }
+
+  window.changePurchaseMonth = function(monthId) {
+    state.purchaseMonthId = monthId;
+    saveState();
+    renderBillsChart();
+    recalculateAll(true);
+  };
+
+  window.selectInspectedBillMonth = function(monthId) {
+    state.inspectedBillMonthId = monthId;
+    saveState();
+    renderBillsChart();
+    renderBillsList();
+  };
+
+  function renderBillsChart() {
+    const chartMonths = TIMELINE_MONTHS.slice(0, 12);
+    const totalsByMonth = chartMonths.map(m => {
+      const sum = state.existingBills
+        .filter(b => b.monthId === m.id)
+        .reduce((s, b) => s + b.amount, 0);
+      return { ...m, sum };
+    });
+
+    const maxSum = Math.max(250, ...totalsByMonth.map(x => x.sum));
+    const grid = document.getElementById('billsChartGrid');
+
+    grid.innerHTML = totalsByMonth.map(m => {
+      const pct = Math.min(100, Math.round((m.sum / maxSum) * 100));
+      const isSelected = m.id === state.inspectedBillMonthId;
+      const isBuyTarget = m.id === state.purchaseMonthId;
+      const isHigh = m.sum >= 150;
+      const isZero = m.sum <= 0.01;
+
+      return `
+        <div
+          class="chart-col ${isSelected ? 'selected' : ''} ${isBuyTarget ? 'buy-target' : ''} ${isHigh ? 'high-bill' : ''} ${isZero ? 'zero-bill' : ''}"
+          onclick="selectInspectedBillMonth('${m.id}')"
+        >
+          <div class="chart-val">${m.sum > 0 ? 'R$' + Math.round(m.sum) : 'R$0'}</div>
+          <div class="chart-bar-track">
+            <div class="chart-bar-fill" style="height:${pct}%;"></div>
+          </div>
+          <div class="chart-lbl">${m.label}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderBillsList() {
+    const monthObj = TIMELINE_MONTHS.find(m => m.id === state.inspectedBillMonthId) || TIMELINE_MONTHS[0];
+    const filtered = state.existingBills.filter(b => b.monthId === state.inspectedBillMonthId);
+    const monthSum = filtered.reduce((s, b) => s + b.amount, 0);
+
+    document.getElementById('selectedMonthBadge').textContent = `Visualizando: ${monthObj.label}`;
+    document.getElementById('inspectedMonthTitle').textContent = `Faturas de ${monthObj.label}`;
+    document.getElementById('inspectedMonthSubtotal').innerHTML = `Total comprometido em ${monthObj.label}: <strong>${formatBRL(monthSum)}</strong>`;
+    document.getElementById('addBillMonthTitle').textContent = `+ Adicionar Fatura ou Gasto Extra em ${monthObj.label}`;
+
+    const list = document.getElementById('existingBillsList');
+    if (filtered.length === 0) {
+      list.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:12px; background:var(--surface-2); border-radius:10px;">Nenhuma fatura cadastrada para <strong>${monthObj.label}</strong>.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(bill => `
+      <div class="bill-row">
+        <select onchange="handleBillCardChange('${bill.id}', this.value)">
+          <option value="BB" ${bill.card === 'BB' ? 'selected' : ''}>🟡 BB</option>
+          <option value="Inter" ${bill.card === 'Inter' ? 'selected' : ''}>🟠 Inter</option>
+          <option value="Outro" ${bill.card === 'Outro' ? 'selected' : ''}>💳 Outro</option>
+        </select>
+        <input
+          type="text"
+          class="bill-desc-edit"
+          value="${escapeHtml(bill.desc)}"
+          oninput="handleBillDescInput('${bill.id}', this.value)"
+        />
+        <div class="price-wrap">
+          <span>R$</span>
+          <input
+            type="text"
+            inputmode="decimal"
+            value="${formatPlainNumber(bill.amount)}"
+            oninput="handleBillAmountInput('${bill.id}', this.value)"
+            onblur="formatBillAmountInput('${bill.id}', this)"
+          />
+        </div>
+        <button class="danger" onclick="deleteExistingBill('${bill.id}')">Excluir</button>
+      </div>
+    `).join('');
+  }
+
+  window.addExistingBill = function() {
+    const monthId = state.inspectedBillMonthId;
+    const card = document.getElementById('newBillCard').value;
+    const desc = document.getElementById('newBillDesc').value.trim() || `Gasto ${card}`;
+    const amount = parseBRL(document.getElementById('newBillAmount').value);
+
+    if (amount <= 0) return;
+
+    state.existingBills.push({ id: 'b_' + Date.now(), monthId, card, desc, amount });
+    document.getElementById('newBillDesc').value = '';
+    document.getElementById('newBillAmount').value = '';
+    saveState();
+    renderBillsChart();
+    renderBillsList();
+    recalculateAll(false);
+  };
+
+  window.handleBillCardChange = function(id, card) {
+    const b = state.existingBills.find(x => x.id === id);
+    if (b) { b.card = card; saveState(); recalculateAll(false); }
+  };
+
+  window.handleBillDescInput = function(id, desc) {
+    const b = state.existingBills.find(x => x.id === id);
+    if (b) { b.desc = desc; saveState(); }
+  };
+
+  window.handleBillAmountInput = function(id, rawVal) {
+    const b = state.existingBills.find(x => x.id === id);
+    if (b) {
+      b.amount = parseBRL(rawVal);
+      saveState();
+      renderBillsChart();
+      const monthSum = state.existingBills
+        .filter(x => x.monthId === state.inspectedBillMonthId)
+        .reduce((s, x) => s + x.amount, 0);
+      const monthObj = TIMELINE_MONTHS.find(m => m.id === state.inspectedBillMonthId) || TIMELINE_MONTHS[0];
+      document.getElementById('inspectedMonthSubtotal').innerHTML = `Total comprometido em ${monthObj.label}: <strong>${formatBRL(monthSum)}</strong>`;
+      recalculateAll(false);
+    }
+  };
+
+  window.formatBillAmountInput = function(id, el) {
+    const b = state.existingBills.find(x => x.id === id);
+    if (b) { el.value = formatPlainNumber(b.amount); }
+  };
+
+  window.deleteExistingBill = function(id) {
+    state.existingBills = state.existingBills.filter(b => b.id !== id);
+    saveState();
+    renderBillsChart();
+    renderBillsList();
+    recalculateAll(false);
   };
 
   function renderPartsList() {
     const list = document.getElementById('partsList');
     if (state.parts.length === 0) {
-      list.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:8px;">Nenhum item cadastrado.</div>`;
+      list.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:8px;">Nenhum item na lista.</div>`;
       return;
     }
 
     list.innerHTML = state.parts.map(part => `
-      <div class="part-row ${part.bought ? 'bought' : ''}" data-id="${part.id}">
+      <div class="part-row ${part.bought ? 'bought-item' : ''}" data-id="${part.id}">
+        <label class="bought-check" title="Marcar se já foi comprado">
+          <input type="checkbox" ${part.bought ? 'checked' : ''} onchange="handlePartBoughtChange('${part.id}', this.checked)" />
+          <span>${part.bought ? '✅ Comprado' : 'Já comprei'}</span>
+        </label>
         <select onchange="handlePartCategoryChange('${part.id}', this.value)">
-          <option value="hardware" ${part.category === 'hardware' ? 'selected' : ''}>🖥️ Hardware</option>
+          <option value="hardware" ${part.category === 'hardware' ? 'selected' : ''}>🖥️ Hardware / PC</option>
           <option value="periferico" ${part.category === 'periferico' ? 'selected' : ''}>🖱️ Periférico</option>
-          <option value="extra" ${part.category === 'extra' ? 'selected' : ''}>🪑 Extra</option>
+          <option value="extra" ${part.category === 'extra' ? 'selected' : ''}>🪑 Móvel / Extra</option>
         </select>
-        <input type="text" class="part-name" value="${escapeHtml(part.name)}" oninput="handlePartNameInput('${part.id}', this.value)" />
+        <input
+          type="text"
+          class="part-name"
+          value="${escapeHtml(part.name)}"
+          placeholder="Nome do item"
+          oninput="handlePartNameInput('${part.id}', this.value)"
+        />
         <div class="price-wrap">
           <span>R$</span>
-          <input type="text" inputmode="decimal" data-part-price="${part.id}" value="${formatPlainNumber(part.price)}" oninput="handlePartPriceInput('${part.id}', this.value)" onblur="formatPartPriceInput('${part.id}', this)" />
+          <input
+            type="text"
+            inputmode="decimal"
+            class="part-price"
+            data-part-price="${part.id}"
+            value="${formatPlainNumber(part.price)}"
+            oninput="handlePartPriceInput('${part.id}', this.value)"
+            onblur="formatPartPriceInput('${part.id}', this)"
+          />
         </div>
         <select onchange="handlePartMethodChange('${part.id}', this.value)">
           <option value="pix" ${part.method === 'pix' ? 'selected' : ''}>⚡ À vista PIX</option>
           <option value="cartao" ${part.method === 'cartao' ? 'selected' : ''}>💳 Cartão (${state.numInstallments}x)</option>
         </select>
-        <label class="toggle-label" style="justify-content:center; font-size:0.78rem;">
-          <input type="checkbox" ${part.bought ? 'checked' : ''} onchange="togglePartBought('${part.id}', this.checked)" />
-          Já comprei
-        </label>
         <button class="danger" onclick="deletePart('${part.id}')">Excluir</button>
       </div>
     `).join('');
   }
 
+  window.handlePartBoughtChange = function(id, checked) {
+    const item = state.parts.find(p => p.id === id);
+    if (item) {
+      item.bought = checked;
+      saveState();
+      renderPartsList();
+      recalculateAll(true);
+    }
+  };
+
   window.handleTotalSetInput = function(rawVal) {
     const newTotal = parseBRL(rawVal);
     const currentTotal = state.parts.reduce((s, p) => s + p.price, 0);
-    if (state.parts.length === 0) return;
+
+    if (state.parts.length === 0) {
+      state.parts.push({ id: 'p_' + Date.now(), category: 'hardware', name: 'Setup Completo', price: newTotal, method: 'cartao', bought: false });
+      saveState();
+      renderPartsList();
+      recalculateAll(true);
+      return;
+    }
+
     if (currentTotal > 0) {
       const ratio = newTotal / currentTotal;
       state.parts.forEach(p => { p.price = Math.round(p.price * ratio * 100) / 100; });
@@ -904,15 +1449,19 @@
       const perItem = Math.round((newTotal / state.parts.length) * 100) / 100;
       state.parts.forEach(p => { p.price = perItem; });
     }
+
     state.parts.forEach(p => {
       const el = document.querySelector(`input[data-part-price="${p.id}"]`);
-      if (el && document.activeElement !== el) el.value = formatPlainNumber(p.price);
+      if (el && document.activeElement !== el) { el.value = formatPlainNumber(p.price); }
     });
-    saveState(); recalculateAll(true);
+
+    saveState();
+    recalculateAll(true);
   };
 
   window.formatTotalSetInput = function(el) {
-    el.value = formatPlainNumber(state.parts.reduce((s, p) => s + p.price, 0));
+    const total = state.parts.reduce((s, p) => s + p.price, 0);
+    el.value = formatPlainNumber(total);
   };
 
   window.handlePartCategoryChange = function(id, cat) {
@@ -932,7 +1481,7 @@
 
   window.formatPartPriceInput = function(id, inputEl) {
     const item = state.parts.find(p => p.id === id);
-    if (item) inputEl.value = formatPlainNumber(item.price);
+    if (item) { inputEl.value = formatPlainNumber(item.price); }
   };
 
   window.handlePartMethodChange = function(id, method) {
@@ -940,41 +1489,53 @@
     if (item) { item.method = method; saveState(); recalculateAll(true); }
   };
 
-  window.togglePartBought = function(id, checked) {
-    const item = state.parts.find(p => p.id === id);
-    if (item) { item.bought = checked; saveState(); renderPartsList(); recalculateAll(true); }
-  };
-
   window.addCustomPart = function() {
     const category = document.getElementById('newItemCategory').value;
     const name = document.getElementById('newItemName').value.trim();
     const price = parseBRL(document.getElementById('newItemPrice').value);
     const method = document.getElementById('newItemMethod').value;
+
     if (!name && price <= 0) return;
+
     state.parts.push({ id: 'p_' + Date.now(), category, name: name || 'Novo Item', price, method, bought: false });
     document.getElementById('newItemName').value = '';
     document.getElementById('newItemPrice').value = '';
-    saveState(); renderPartsList(); recalculateAll(true);
+    saveState();
+    renderPartsList();
+    recalculateAll(true);
   };
 
   window.quickAddItem = function(category, name, price, method) {
-    state.parts.push({ id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 100), category, name, price, method, bought: false });
-    saveState(); renderPartsList(); recalculateAll(true);
+    state.parts.push({
+      id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 100),
+      category,
+      name,
+      price,
+      method,
+      bought: false
+    });
+    saveState();
+    renderPartsList();
+    recalculateAll(true);
   };
 
   window.deletePart = function(id) {
     state.parts = state.parts.filter(p => p.id !== id);
-    saveState(); renderPartsList(); recalculateAll(true);
+    saveState();
+    renderPartsList();
+    recalculateAll(true);
   };
 
   window.changeNumInstallments = function(val) {
-    const n = parseInt(val, 10) || 12;
+    const n = Math.min(12, Math.max(5, parseInt(val, 10) || 12));
     state.numInstallments = n;
     while (state.installments.length < n) {
-      state.installments.push({ index: state.installments.length + 1, paid: false, paidBy: 'salario' });
+      state.installments.push({ index: state.installments.length + 1, paid: false, payMode: 'auto' });
     }
     state.installments = state.installments.slice(0, n);
-    saveState(); renderPartsList(); recalculateAll(true);
+    saveState();
+    renderPartsList();
+    recalculateAll(true);
   };
 
   window.toggleUselessSelector = function(val) {
@@ -984,17 +1545,61 @@
   window.addEarning = function() {
     const desc = document.getElementById('earnDesc').value.trim() || 'Venda / Freelancer';
     const amount = parseBRL(document.getElementById('earnAmount').value);
-    const status = document.getElementById('earnStatus').value;
     if (amount <= 0) return;
-    state.earnings.unshift({ id: 'e_' + Date.now(), desc, amount, status, date: new Date().toLocaleDateString('pt-BR') });
+
+    state.earnings.unshift({
+      id: 'e_' + Date.now(),
+      desc,
+      amount,
+      date: new Date().toLocaleDateString('pt-BR')
+    });
+
     document.getElementById('earnDesc').value = '';
     document.getElementById('earnAmount').value = '';
-    saveState(); renderVaultLogs(); recalculateAll(true);
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
   };
 
-  window.markEarningReceived = function(id) {
-    const item = state.earnings.find(e => e.id === id);
-    if (item) { item.status = 'recebido'; saveState(); renderVaultLogs(); recalculateAll(true); }
+  window.addExpectedReceivable = function() {
+    const desc = document.getElementById('expRecDesc').value.trim() || 'Freela / Encomenda prevista';
+    const amount = parseBRL(document.getElementById('expRecAmount').value);
+    if (amount <= 0) return;
+
+    state.expectedReceivables.unshift({
+      id: 'er_' + Date.now(),
+      desc,
+      amount,
+      date: new Date().toLocaleDateString('pt-BR')
+    });
+
+    document.getElementById('expRecDesc').value = '';
+    document.getElementById('expRecAmount').value = '';
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
+  };
+
+  window.confirmExpectedReceivable = function(id) {
+    const item = state.expectedReceivables.find(x => x.id === id);
+    if (!item) return;
+    state.expectedReceivables = state.expectedReceivables.filter(x => x.id !== id);
+    state.earnings.unshift({
+      id: 'e_' + Date.now(),
+      desc: item.desc + ' (Recebido)',
+      amount: item.amount,
+      date: new Date().toLocaleDateString('pt-BR')
+    });
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
+  };
+
+  window.deleteExpectedReceivable = function(id) {
+    state.expectedReceivables = state.expectedReceivables.filter(x => x.id !== id);
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
   };
 
   window.addExpense = function() {
@@ -1003,88 +1608,188 @@
     const amount = parseBRL(document.getElementById('expAmount').value);
     const type = document.getElementById('expType').value;
     const uselessLevel = type === 'inutil' ? parseInt(document.getElementById('expUselessLevel').value, 10) : 0;
+
     if (amount <= 0) return;
-    state.expenses.unshift({ id: 'x_' + Date.now(), desc, reason, amount, type, uselessLevel, date: new Date().toLocaleDateString('pt-BR') });
+
+    state.expenses.unshift({
+      id: 'x_' + Date.now(),
+      desc,
+      reason,
+      amount,
+      type,
+      uselessLevel,
+      date: new Date().toLocaleDateString('pt-BR')
+    });
+
     document.getElementById('expDesc').value = '';
     document.getElementById('expReason').value = '';
     document.getElementById('expAmount').value = '';
-    saveState(); renderVaultLogs(); recalculateAll(true);
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
   };
 
   window.deleteEarning = function(id) {
     state.earnings = state.earnings.filter(e => e.id !== id);
-    saveState(); renderVaultLogs(); recalculateAll(true);
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
   };
 
   window.deleteExpense = function(id) {
     state.expenses = state.expenses.filter(x => x.id !== id);
-    saveState(); renderVaultLogs(); recalculateAll(true);
+    saveState();
+    renderVaultLogs();
+    recalculateAll(true);
   };
 
   function renderVaultLogs() {
     const container = document.getElementById('vaultLogsList');
     const items = [
+      ...state.expectedReceivables.map(r => ({ ...r, kind: 'expected' })),
       ...state.earnings.map(e => ({ ...e, kind: 'earn' })),
       ...state.expenses.map(x => ({ ...x, kind: 'exp' }))
     ];
+
     if (items.length === 0) {
-      container.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">Nenhuma movimentação registrada ainda.</div>`;
+      container.innerHTML = `<div style="color:var(--muted); font-size:0.86rem;">Nenhuma movimentação ou previsto cadastrado ainda.</div>`;
       return;
     }
+
     container.innerHTML = items.map(item => {
-      if (item.kind === 'earn') {
-        const isPending = item.status === 'previsto';
+      if (item.kind === 'expected') {
         return `
-          <div class="log-item ${isPending ? 'pending-item' : ''}">
+          <div class="log-item expected-item">
             <div>
-              <span class="badge ${isPending ? 'amber' : 'green'}">${isPending ? '⏳ PREVISTO' : '+ RECEBIDO'}</span>
+              <span class="badge purple">⏳ PREVISTO A RECEBER</span>
               <strong style="margin-left:6px;">${escapeHtml(item.desc)}</strong>
-              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Data: ${item.date}</div>
+              <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Lançado em: ${item.date}</div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <strong style="color:${isPending ? 'var(--amber)' : 'var(--green)'};">+ ${formatBRL(item.amount)}</strong>
-              ${isPending ? `<button class="amber" style="padding:5px 9px; font-size:0.76rem;" onclick="markEarningReceived('${item.id}')">Recebi!</button>` : ''}
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:#c4b5fd;">${formatBRL(item.amount)}</strong>
+              <button class="success" style="padding:6px 10px; font-size:0.78rem;" onclick="confirmExpectedReceivable('${item.id}')">✓ Já Recebi</button>
+              <button class="danger" onclick="deleteExpectedReceivable('${item.id}')">Excluir</button>
+            </div>
+          </div>
+        `;
+      } else if (item.kind === 'earn') {
+        return `
+          <div class="log-item">
+            <div>
+              <span class="badge green">+ EM CAIXA</span>
+              <strong style="margin-left:6px;">${escapeHtml(item.desc)}</strong>
+              <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Data: ${item.date}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <strong style="color:var(--green);">+ ${formatBRL(item.amount)}</strong>
               <button class="danger" onclick="deleteEarning('${item.id}')">Excluir</button>
             </div>
-          </div>`;
+          </div>
+        `;
       } else {
         const isWaste = item.type === 'inutil';
+        const badge = isWaste
+          ? `<span class="badge red">🚨 INÚTIL (${item.uselessLevel}/5)</span>`
+          : `<span class="badge blue">📦 INSUMO</span>`;
         return `
           <div class="log-item ${isWaste ? 'waste-item' : ''}">
             <div>
-              <span class="badge ${isWaste ? 'red' : 'blue'}">${isWaste ? `🚨 INÚTIL (${item.uselessLevel}/5)` : '📦 INSUMO'}</span>
+              ${badge}
               <strong style="margin-left:6px;">${escapeHtml(item.desc)}</strong>
-              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;"><strong>Motivo:</strong> ${escapeHtml(item.reason)} • ${item.date}</div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">
+                <strong>Motivo:</strong> ${escapeHtml(item.reason)} • ${item.date}
+              </div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
               <strong style="color:${isWaste ? 'var(--red)' : '#93c5fd'};">- ${formatBRL(item.amount)}</strong>
               <button class="danger" onclick="deleteExpense('${item.id}')">Excluir</button>
             </div>
-          </div>`;
+          </div>
+        `;
       }
     }).join('');
   }
 
   window.toggleApplyVault = function(checked) {
-    state.applyVaultToInstallments = checked; saveState(); recalculateAll(true);
+    state.applyVaultToInstallments = checked;
+    saveState();
+    recalculateAll(true);
   };
+
+  window.toggleIncludeExpected = function(checked) {
+    state.includeExpectedInSimulation = checked;
+    saveState();
+    recalculateAll(true);
+  };
+
+  function computeSequentialSchedule() {
+    const cardTotalAll = state.parts.filter(p => p.method === 'cartao').reduce((s, p) => s + p.price, 0);
+    const cardRemainingToBuy = state.parts.filter(p => p.method === 'cartao' && !p.bought).reduce((s, p) => s + p.price, 0);
+
+    const grossEarn = state.earnings.reduce((s, e) => s + e.amount, 0);
+    const expectedTotal = state.expectedReceivables.reduce((s, r) => s + r.amount, 0);
+    const supplyExp = state.expenses.filter(x => x.type === 'insumo').reduce((s, x) => s + x.amount, 0);
+    const wasteExp = state.expenses.filter(x => x.type === 'inutil').reduce((s, x) => s + x.amount, 0);
+
+    const vaultNet = Math.max(0, grossEarn - supplyExp - wasteExp);
+    const effectivePool = (state.applyVaultToInstallments ? vaultNet : 0) +
+                          (state.includeExpectedInSimulation ? expectedTotal : 0);
+
+    const n = state.numInstallments;
+    const baseVal = n > 0 ? cardRemainingToBuy / n : 0;
+    let remainingPool = effectivePool;
+
+    const schedule = state.installments.slice(0, n).map(inst => {
+      const mode = inst.payMode || 'auto';
+
+      if (mode === 'freela') {
+        const fromPool = Math.min(remainingPool, baseVal);
+        remainingPool = Math.max(0, remainingPool - fromPool);
+        return { ...inst, payMode: mode, baseVal, coveredByVault: baseVal, outOfPocket: 0 };
+      }
+
+      if (mode === 'normal') {
+        return { ...inst, payMode: mode, baseVal, coveredByVault: 0, outOfPocket: baseVal };
+      }
+
+      const coveredByVault = Math.min(remainingPool, baseVal);
+      remainingPool = Math.max(0, remainingPool - coveredByVault);
+      const outOfPocket = Math.max(0, baseVal - coveredByVault);
+
+      return { ...inst, payMode: 'auto', baseVal, coveredByVault, outOfPocket };
+    });
+
+    return { cardTotalAll, cardRemainingToBuy, vaultNet, expectedTotal, baseVal, schedule };
+  }
 
   window.toggleInstallmentPaid = function(idx, checked) {
     const inst = state.installments.find(i => i.index === idx);
-    if (inst) { inst.paid = checked; saveState(); recalculateAll(true); }
+    if (inst) {
+      inst.paid = checked;
+      saveState();
+      recalculateAll(true);
+    }
   };
 
-  window.changeInstallmentSource = function(idx, src) {
+  window.changeInstallmentPayMode = function(idx, mode) {
     const inst = state.installments.find(i => i.index === idx);
-    if (inst) { inst.paidBy = src; saveState(); recalculateAll(true); }
+    if (inst) {
+      inst.payMode = mode;
+      saveState();
+      recalculateAll(true);
+    }
   };
 
   window.toggleSetting = function(key, checked) {
-    state[key] = checked; saveState(); recalculateAll(false);
+    state[key] = checked;
+    saveState();
+    recalculateAll(false);
   };
 
   window.handleSettingNumber = function(key, rawVal) {
-    state[key] = parseBRL(rawVal); saveState(); recalculateAll(false);
+    state[key] = parseBRL(rawVal);
+    saveState();
+    recalculateAll(false);
   };
 
   window.formatSettingNumber = function(key, el) {
@@ -1092,76 +1797,80 @@
   };
 
   function recalculateAll(rebuildInstallments = true) {
-    const setupTotal = state.parts.reduce((s, p) => s + p.price, 0);
-    const boughtTotal = state.parts.filter(p => p.bought).reduce((s, p) => s + p.price, 0);
-    const pendingParts = state.parts.filter(p => !p.bought);
-    const pixTotal = pendingParts.filter(p => p.method === 'pix').reduce((s, p) => s + p.price, 0);
-    const cardTotal = pendingParts.filter(p => p.method === 'cartao').reduce((s, p) => s + p.price, 0);
-    const remainingTotal = pixTotal + cardTotal;
+    const pixTotalAll = state.parts.filter(p => p.method === 'pix').reduce((s, p) => s + p.price, 0);
+    const pixRemainingToBuy = state.parts.filter(p => p.method === 'pix' && !p.bought).reduce((s, p) => s + p.price, 0);
+    const boughtItems = state.parts.filter(p => p.bought);
+    const boughtTotal = boughtItems.reduce((s, p) => s + p.price, 0);
+    const remainingSetupTotal = state.parts.filter(p => !p.bought).reduce((s, p) => s + p.price, 0);
+
+    const { cardTotalAll, cardRemainingToBuy, vaultNet, expectedTotal, baseVal, schedule } = computeSequentialSchedule();
+    const setupTotal = pixTotalAll + cardTotalAll;
 
     const hwTotal = state.parts.filter(p => p.category === 'hardware').reduce((s, p) => s + p.price, 0);
     const periphTotal = state.parts.filter(p => p.category === 'periferico').reduce((s, p) => s + p.price, 0);
     const extraTotal = state.parts.filter(p => p.category === 'extra').reduce((s, p) => s + p.price, 0);
 
     document.getElementById('catSummaryBar').innerHTML = `
+      <div class="cat-pill green-pill">✅ Já Comprado: <strong>${formatBRL(boughtTotal)}</strong></div>
+      <div class="cat-pill blue-pill">🛒 Falta Comprar: <strong>${formatBRL(remainingSetupTotal)}</strong></div>
       <div class="cat-pill">🖥️ Hardware: <strong>${formatBRL(hwTotal)}</strong></div>
       <div class="cat-pill">🖱️ Periféricos: <strong>${formatBRL(periphTotal)}</strong></div>
       <div class="cat-pill">🪑 Extras: <strong>${formatBRL(extraTotal)}</strong></div>
-      <div class="cat-pill" style="border-color:rgba(16,185,129,0.4);">✅ Já comprado: <strong style="color:var(--green);">${formatBRL(boughtTotal)}</strong></div>
     `;
 
     const totalInput = document.getElementById('totalSetInput');
-    if (totalInput && document.activeElement !== totalInput) totalInput.value = formatPlainNumber(setupTotal);
+    if (totalInput && document.activeElement !== totalInput) {
+      totalInput.value = formatPlainNumber(setupTotal);
+    }
 
-    document.getElementById('kpiBoughtSub').textContent = `Já comprado: ${formatBRL(boughtTotal)}`;
-    document.getElementById('kpiRemainingTotal').textContent = formatBRL(remainingTotal);
-    document.getElementById('kpiSplitSub').textContent = `PIX: ${formatBRL(pixTotal)} | Cartão: ${formatBRL(cardTotal)}`;
+    const purchaseIdx = Math.max(0, TIMELINE_MONTHS.findIndex(m => m.id === state.purchaseMonthId));
+    const purchaseMonthObj = TIMELINE_MONTHS[purchaseIdx];
 
-    const receivedEarn = state.earnings.filter(e => e.status !== 'previsto').reduce((s, e) => s + e.amount, 0);
-    const pendingEarn = state.earnings.filter(e => e.status === 'previsto').reduce((s, e) => s + e.amount, 0);
+    const billsFromPurchaseOnward = state.existingBills
+      .filter(b => b.monthId >= state.purchaseMonthId)
+      .reduce((s, b) => s + b.amount, 0);
+
+    const billsAfterPurchaseMonth = state.existingBills
+      .filter(b => b.monthId > state.purchaseMonthId)
+      .reduce((s, b) => s + b.amount, 0);
+
+    const availableCardLimit = Math.max(0, state.totalCardLimit - billsAfterPurchaseMonth);
+    const n = state.numInstallments;
+
+    document.getElementById('kpiRemainingSub').textContent = `Falta comprar: ${formatBRL(remainingSetupTotal)}`;
+
+    document.getElementById('kpiBoughtTotal').textContent = formatBRL(boughtTotal);
+    document.getElementById('kpiBoughtCountSub').textContent = `${boughtItems.length} de ${state.parts.length} itens adquiridos`;
+
+    document.getElementById('kpiPixTotal').textContent = formatBRL(pixTotalAll);
+    document.getElementById('kpiPixSub').textContent =
+      pixRemainingToBuy < pixTotalAll
+        ? `Falta pagar no PIX: ${formatBRL(pixRemainingToBuy)}`
+        : `100% à vista no PIX`;
+
+    document.getElementById('kpiCardTotal').textContent = formatBRL(cardTotalAll);
+    document.getElementById('kpiInstallmentSub').textContent =
+      `${n}x de ${formatBRL(baseVal)} • Compra: ${purchaseMonthObj.label}`;
+
+    document.getElementById('kpiVaultTotal').textContent = formatBRL(vaultNet + expectedTotal);
+    document.getElementById('kpiVaultSub').textContent = `Caixa: ${formatBRL(vaultNet)} • Previsto: ${formatBRL(expectedTotal)}`;
+
     const supplyExp = state.expenses.filter(x => x.type === 'insumo').reduce((s, x) => s + x.amount, 0);
     const wasteExp = state.expenses.filter(x => x.type === 'inutil').reduce((s, x) => s + x.amount, 0);
-    const vaultNet = Math.max(0, receivedEarn - supplyExp - wasteExp);
+    const zeroedCount = schedule.filter(s => s.baseVal > 0 && s.outOfPocket <= 0.01).length;
 
-    const n = state.numInstallments;
-    const baseInstallment = cardTotal / n;
-
-    let remainingVault = state.applyVaultToInstallments ? vaultNet : 0;
-    const effectiveInstallments = state.installments.map((inst) => {
-      if (inst.paid) return { ...inst, fullVal: baseInstallment, freelaCovered: 0, toPay: 0, status: 'paid' };
-      if (inst.paidBy === 'freela') return { ...inst, fullVal: baseInstallment, freelaCovered: baseInstallment, toPay: 0, status: 'covered_manual' };
-      const covered = Math.min(baseInstallment, remainingVault);
-      remainingVault = Math.max(0, remainingVault - covered);
-      const toPay = Math.max(0, baseInstallment - covered);
-      return { ...inst, fullVal: baseInstallment, freelaCovered: covered, toPay, status: toPay === 0 ? 'zeroed' : (covered > 0 ? 'partial' : 'open') };
-    });
-
-    document.getElementById('kpiInstallment').textContent = formatBRL(baseInstallment);
-    const diff = baseInstallment - 170;
-    const diffBadge = document.getElementById('kpiInstallmentDiff');
-    if (Math.abs(diff) < 0.05) diffBadge.innerHTML = `<span class="badge blue">Igual à base (R$ 170,00)</span>`;
-    else if (diff < 0) diffBadge.innerHTML = `<span class="badge green">${formatBRL(Math.abs(diff))}/mês abaixo da base</span>`;
-    else diffBadge.innerHTML = `<span class="badge red">+${formatBRL(diff)}/mês acima da base</span>`;
-
-    // Cofre KPIs
-    document.getElementById('kpiVaultNet').textContent = formatBRL(vaultNet);
-    document.getElementById('kpiVaultPending').textContent = formatBRL(pendingEarn);
-    document.getElementById('kpiVaultSupply').textContent = formatBRL(supplyExp);
-    document.getElementById('kpiVaultWaste').textContent = formatBRL(wasteExp);
     document.getElementById('vaultNetBig').textContent = formatBRL(vaultNet);
-
-    const coveredParcels = baseInstallment > 0 ? (vaultNet / baseInstallment) : 0;
-    document.getElementById('kpiVaultCoverage').textContent = `Cobre ${coveredParcels.toFixed(1).replace('.', ',')} parcelas`;
-    document.getElementById('vaultParcelBadge').textContent = `${coveredParcels.toFixed(1).replace('.', ',')} parcelas cobertas`;
-
+    document.getElementById('vaultExpectedBig').textContent = formatBRL(expectedTotal);
+    document.getElementById('vaultParcelBadge').textContent =
+      zeroedCount === 1 ? '1 parcela coberta 100%' : `${zeroedCount} parcelas cobertas 100%`;
     document.getElementById('legNet').textContent = formatBRL(vaultNet);
-    document.getElementById('legPending').textContent = formatBRL(pendingEarn);
+    document.getElementById('legExpected').textContent = formatBRL(expectedTotal);
     document.getElementById('legSupply').textContent = formatBRL(supplyExp);
     document.getElementById('legWaste').textContent = formatBRL(wasteExp);
 
-    const barTotal = Math.max(1, vaultNet + pendingEarn + supplyExp + wasteExp);
+    const barTotal = Math.max(1, vaultNet + expectedTotal + supplyExp + wasteExp);
     document.getElementById('segNet').style.width = ((vaultNet / barTotal) * 100) + '%';
-    document.getElementById('segPending').style.width = ((pendingEarn / barTotal) * 100) + '%';
+    document.getElementById('segExpected').style.width = ((expectedTotal / barTotal) * 100) + '%';
     document.getElementById('segSupply').style.width = ((supplyExp / barTotal) * 100) + '%';
     document.getElementById('segWaste').style.width = ((wasteExp / barTotal) * 100) + '%';
 
@@ -1170,155 +1879,173 @@
     if (wasteExp > 0) {
       const maxLevel = Math.max(...wasteItems.map(w => w.uselessLevel || 1));
       wasteAlert.classList.add('show');
-      document.getElementById('wasteAlertTitle').textContent = `🚨 Alerta Anti-Desperdício (Nível ${maxLevel}/5)`;
-      document.getElementById('wasteAlertBody').innerHTML = `Você gastou <strong>${formatBRL(wasteExp)}</strong> em itens inúteis — valor que poderia abater suas primeiras parcelas.`;
+      document.getElementById('wasteAlertTitle').textContent =
+        `🚨 Alerta Anti-Desperdício (Nível Máximo ${maxLevel}/5)`;
+      document.getElementById('wasteAlertBody').innerHTML =
+        `Você queimou <strong>${formatBRL(wasteExp)}</strong> em gastos inúteis que deixaram de abater as parcelas do PC.`;
     } else {
       wasteAlert.classList.remove('show');
     }
 
     if (rebuildInstallments) {
-      const monthNames = ['Fev/27', 'Mar/27', 'Abr/27', 'Mai/27', 'Jun/27', 'Jul/27', 'Ago/27', 'Set/27', 'Out/27', 'Nov/27', 'Dez/27', 'Jan/28'];
-      document.getElementById('installmentsGrid').innerHTML = effectiveInstallments.map((inst, idx) => {
-        const mLabel = monthNames[idx] || `Mês ${idx + 2}`;
-        let subInfo = '';
-        if (inst.status === 'zeroed') subInfo = `<span class="badge green">100% zerada pelo Cofre!</span>`;
-        else if (inst.status === 'partial') subInfo = `<span class="badge amber">-${formatBRL(inst.freelaCovered)} do Cofre</span>`;
-        else if (inst.status === 'paid') subInfo = `<span class="badge green">Quitada</span>`;
-        else subInfo = `<span style="font-size:0.75rem; color:var(--muted);">Cheia (${formatBRL(inst.fullVal)})</span>`;
+      const grid = document.getElementById('installmentsGrid');
+      grid.innerHTML = schedule.map((item, idx) => {
+        const targetMonth = TIMELINE_MONTHS[purchaseIdx + 1 + idx];
+        const mLabel = targetMonth ? targetMonth.label : `Mês +${idx + 1}`;
+        const isZeroed = item.baseVal > 0 && item.outOfPocket <= 0.01;
+        const isPartial = !isZeroed && item.coveredByVault > 0.01;
+
+        let statusBadge = `<span class="badge blue">💼 Normal (Salário/Rescisão)</span>`;
+        if (item.payMode === 'freela') statusBadge = `<span class="badge green">🚀 100% Freelancer</span>`;
+        else if (isZeroed) statusBadge = `<span class="badge green">✅ Zerada pelo Freela</span>`;
+        else if (isPartial) statusBadge = `<span class="badge amber">⚡ Parcial Freela + Salário</span>`;
 
         return `
-          <div class="inst-card ${inst.paid || inst.status === 'zeroed' ? 'paid' : ''}">
+          <div class="inst-card ${item.paid ? 'paid' : ''} ${isZeroed ? 'zeroed' : ''} ${isPartial ? 'partial' : ''}">
             <div class="inst-top">
-              <span>${inst.index}/${n} • ${mLabel}</span>
-              <label style="display:flex; align-items:center; gap:4px; font-size:0.78rem; cursor:pointer;">
-                <input type="checkbox" ${inst.paid ? 'checked' : ''} onchange="toggleInstallmentPaid(${inst.index}, this.checked)" />
+              <span>Parcela ${item.index}/${n} (${mLabel})</span>
+              <label style="display:flex; align-items:center; gap:5px; font-size:0.8rem; cursor:pointer;">
+                <input type="checkbox" ${item.paid ? 'checked' : ''} onchange="toggleInstallmentPaid(${item.index}, this.checked)" />
                 Paga
               </label>
             </div>
-            <div class="inst-val">${formatBRL(inst.paid ? inst.fullVal : inst.toPay)}</div>
-            <div style="margin-bottom:8px;">${subInfo}</div>
-            <select onchange="changeInstallmentSource(${inst.index}, this.value)">
-              <option value="salario" ${inst.paidBy === 'salario' ? 'selected' : ''}>💼 Salário / Rescisão</option>
-              <option value="freela" ${inst.paidBy === 'freela' ? 'selected' : ''}>🚀 Freela / Vendas</option>
+            <div>${statusBadge}</div>
+            <div class="inst-val" style="color:${isZeroed ? 'var(--green)' : 'var(--text)'};">
+              Do Bolso: ${formatBRL(item.outOfPocket)}
+            </div>
+            <div class="inst-breakdown">
+              Parcela cheia: <strong>${formatBRL(item.baseVal)}</strong><br/>
+              Coberto c/ Freela: <strong style="color:${item.coveredByVault > 0 ? 'var(--green)' : 'var(--muted)'};">-${formatBRL(item.coveredByVault)}</strong>
+            </div>
+            <select onchange="changeInstallmentPayMode(${item.index}, this.value)">
+              <option value="auto" ${item.payMode === 'auto' ? 'selected' : ''}>⚡ Automático (Cofre → Salário)</option>
+              <option value="freela" ${item.payMode === 'freela' ? 'selected' : ''}>🚀 Pagar Tudo c/ Freelancer</option>
+              <option value="normal" ${item.payMode === 'normal' ? 'selected' : ''}>💼 Pagar Normal (Salário/Rescisão)</option>
             </select>
-          </div>`;
+          </div>
+        `;
       }).join('');
     }
 
-    const months = [
-      { key: 'Jan/27', salary: 658.75, extra: 0, oldBills: 241.46, pixOut: pixTotal, instIdx: null },
-      { key: 'Fev/27', salary: 658.75, extra: 0, oldBills: 223.06, pixOut: 0, instIdx: 1 },
-      { key: 'Mar/27', salary: 658.75, extra: 0, oldBills: 80.80, pixOut: 0, instIdx: 2 },
-      { key: 'Abr/27', salary: 658.75, extra: 0, oldBills: 52.65, pixOut: 0, instIdx: 3 },
-      { key: 'Mai/27', salary: 658.75, extra: state.severance, oldBills: 52.65, pixOut: 0, instIdx: 4 },
-      { key: 'Jun/27', salary: 0, extra: 0, oldBills: 52.65, pixOut: 0, instIdx: 5 },
-      { key: 'Jul/27', salary: 0, extra: 0, oldBills: 52.65, pixOut: 0, instIdx: 6 },
-      { key: 'Ago/27', salary: 0, extra: 0, oldBills: 28.65, pixOut: 0, instIdx: 7 },
-      { key: 'Set/27', salary: 0, extra: 0, oldBills: 28.65, pixOut: 0, instIdx: 8 },
-      { key: 'Out/27', salary: 0, extra: 0, oldBills: 0, pixOut: 0, instIdx: 9 },
-      { key: 'Nov/27', salary: 0, extra: 0, oldBills: 0, pixOut: 0, instIdx: 10 },
-      { key: 'Dez/27', salary: 0, extra: 0, oldBills: 0, pixOut: 0, instIdx: 11 },
-      { key: 'Jan/28', salary: 0, extra: 0, oldBills: 0, pixOut: 0, instIdx: 12 }
-    ];
-
+    const lastVisibleIdx = Math.max(12, purchaseIdx + n);
+    const visibleMonths = TIMELINE_MONTHS.slice(0, lastVisibleIdx + 1);
     const recurringCost = 65.88 + 84.50 + (state.uberCar ? 60.00 : 40.00) + 12.90 + (state.pauseDisney ? 0 : 29.90);
+
     let runningCash = state.initialBalance;
     let minCash = Infinity;
     let minMonthName = '';
-    const chartData = [];
+    let cashAtPurchaseMonth = 0;
 
-    document.getElementById('cashflowBody').innerHTML = months.map(m => {
-      const income = m.salary + m.extra;
+    const rowsHtml = visibleMonths.map((m, idx) => {
+      const extraIncome = m.isEndContract ? state.severance : 0;
+      const income = m.salary + extraIncome;
       const fixedOut = m.salary > 0 ? recurringCost : 0;
+      const monthBills = state.existingBills
+        .filter(b => b.monthId === m.id)
+        .reduce((s, b) => s + b.amount, 0);
+
+      const pixOut = (idx === purchaseIdx) ? pixRemainingToBuy : 0;
+      const parcelOffset = idx - (purchaseIdx + 1);
       let pcParcel = 0;
       let parcelNote = '';
 
-      if (m.instIdx && m.instIdx <= n) {
-        const eff = effectiveInstallments[m.instIdx - 1];
-        pcParcel = eff.toPay;
-        if (eff.freelaCovered > 0 || eff.status === 'covered_manual') parcelNote = ' (Cofre)';
+      if (parcelOffset >= 0 && parcelOffset < n) {
+        const schItem = schedule[parcelOffset];
+        pcParcel = schItem.outOfPocket;
+        if (schItem.baseVal > 0 && schItem.outOfPocket <= 0.01) {
+          parcelNote = ' (Freela)';
+        } else if (schItem.coveredByVault > 0.01) {
+          parcelNote = ` (-${formatBRL(schItem.coveredByVault)} Freela)`;
+        }
       }
 
-      const pcTotalOut = m.pixOut + pcParcel;
-      const netMonth = income - fixedOut - m.oldBills - pcTotalOut;
+      const pcTotalOut = pixOut + pcParcel;
+      const netMonth = income - fixedOut - monthBills - pcTotalOut;
       runningCash += netMonth;
-      if (runningCash < minCash) { minCash = runningCash; minMonthName = m.key; }
-      chartData.push({ label: m.key, cash: runningCash, parcel: pcTotalOut });
+
+      if (idx === purchaseIdx) cashAtPurchaseMonth = runningCash;
+      if (runningCash < minCash) {
+        minCash = runningCash;
+        minMonthName = m.label;
+      }
 
       return `
-        <tr>
-          <td><strong>${m.key}</strong></td>
+        <tr class="${idx === purchaseIdx ? 'highlight-buy' : ''}">
+          <td><strong>${m.label}</strong> ${idx === purchaseIdx ? '<span class="badge blue">Compra PC</span>' : ''}</td>
           <td class="num">${formatBRL(income)}</td>
           <td class="num">${formatBRL(fixedOut)}</td>
-          <td class="num">${formatBRL(m.oldBills)}</td>
+          <td class="num">${formatBRL(monthBills)}</td>
           <td class="num">${formatBRL(pcTotalOut)}${parcelNote}</td>
           <td class="num ${netMonth >= 0 ? 'pos' : 'neg'}">${netMonth >= 0 ? '+' : ''}${formatBRL(netMonth)}</td>
           <td class="num ${runningCash >= 0 ? 'pos' : 'neg'}">${formatBRL(runningCash)}</td>
-        </tr>`;
+        </tr>
+      `;
     }).join('');
 
-    // Renderizar Gráfico
-    const maxVal = Math.max(1, ...chartData.map(d => Math.max(Math.abs(d.cash), d.parcel)));
-    document.getElementById('chartBars').innerHTML = chartData.map(d => {
-      const cashPct = Math.max(3, (Math.abs(d.cash) / maxVal) * 85);
-      const parcPct = Math.max(d.parcel > 0 ? 3 : 0, (d.parcel / maxVal) * 85);
-      return `
-        <div class="bar-col" title="${d.label}: Caixa ${formatBRL(d.cash)} | PC ${formatBRL(d.parcel)}">
-          <div class="bar-val">${Math.round(d.cash)}</div>
-          <div class="bar-pair">
-            <div class="bar cash ${d.cash < 0 ? 'neg' : ''}" style="height:${cashPct}%"></div>
-            <div class="bar parcel" style="height:${parcPct}%"></div>
-          </div>
-          <div class="bar-label">${d.label.replace('/27','').replace('/28','/28')}</div>
-        </div>`;
-    }).join('');
-
-    document.getElementById('executiveSummary').innerHTML = `
-      <div>• <strong>Valor total do setup:</strong> ${formatBRL(setupTotal)} (já comprado: ${formatBRL(boughtTotal)} | restante: ${formatBRL(remainingTotal)})</div>
-      <div>• <strong>Parcelamento atual:</strong> ${n}x de ${formatBRL(baseInstallment)} no cartão</div>
-      <div>• <strong>Cofre Freelancer:</strong> ${formatBRL(vaultNet)} líquido + ${formatBRL(pendingEarn)} previsto a receber</div>
-      <div>• <strong>Menor saldo projetado:</strong> ${formatBRL(minCash)} em ${minMonthName}</div>
-      <div>• <strong>Saldo final (Jan/28):</strong> <strong style="color:${runningCash >= 0 ? 'var(--green)' : 'var(--red)'}">${formatBRL(runningCash)}</strong></div>
-    `;
-
+    document.getElementById('cashflowBody').innerHTML = rowsHtml;
     document.getElementById('kpiFinalCash').textContent = formatBRL(runningCash);
     document.getElementById('kpiFinalCash').style.color = runningCash >= 0 ? 'var(--green)' : 'var(--red)';
     document.getElementById('kpiMinMonth').textContent = `Menor caixa (${minMonthName}): ${formatBRL(minCash)}`;
 
+    const diagBox = document.getElementById('purchaseDiagnosisBox');
     const limitAlert = document.getElementById('limitAlert');
     const warnings = [];
-    if (cardTotal > 1928) warnings.push(`Cartão restante (${formatBRL(cardTotal)}) passa dos ~R$ 1.928,00 livres (BB + Inter).`);
-    if (minCash < 0) warnings.push(`Caixa negativo em ${minMonthName} (${formatBRL(minCash)}). Pause o Disney+ ou use o Cofre.`);
+
+    if (cardRemainingToBuy > availableCardLimit) {
+      warnings.push(`O parcelamento restante (${formatBRL(cardRemainingToBuy)}) excede seu limite livre de ${formatBRL(availableCardLimit)} (descontando ${formatBRL(billsAfterPurchaseMonth)} de faturas antigas).`);
+    }
+    if (cashAtPurchaseMonth < 0) {
+      warnings.push(`Em ${purchaseMonthObj.label}, o PIX restante de ${formatBRL(pixRemainingToBuy)} + faturas antigas deixa seu caixa negativo em ${formatBRL(cashAtPurchaseMonth)}.`);
+    }
+    if (minCash < 0) {
+      warnings.push(`Seu caixa fica negativo em ${minMonthName} (${formatBRL(minCash)}).`);
+    }
+
     if (warnings.length > 0) {
       limitAlert.classList.add('show');
       document.getElementById('limitAlertBody').innerHTML = warnings.join('<br>');
+
+      diagBox.className = 'alert-box danger show';
+      document.getElementById('purchaseDiagTitle').textContent = `🚨 Atenção ao comprar em ${purchaseMonthObj.label}`;
+      document.getElementById('purchaseDiagBody').innerHTML = warnings.join('<br>');
     } else {
       limitAlert.classList.remove('show');
+
+      diagBox.className = 'alert-box safe';
+      document.getElementById('purchaseDiagTitle').textContent = `✅ Compra em ${purchaseMonthObj.label} Viável`;
+      document.getElementById('purchaseDiagBody').innerHTML =
+        `Faturas antigas a vencer: <strong>${formatBRL(billsFromPurchaseOnward)}</strong> • Limite livre restante: <strong>${formatBRL(availableCardLimit - cardRemainingToBuy)}</strong> • Menor caixa: <strong>${formatBRL(minCash)}</strong> (${minMonthName}).`;
     }
   }
 
   window.resetAll = function() {
-    if (confirm('Restaurar todos os valores padrão (isso também atualizará a nuvem)?')) {
+    if (confirm('Deseja restaurar todos os valores padrão (isso também atualizará a nuvem)?')) {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState();
-      initUI();
+      init();
     }
   };
 
-  function initUI() {
+  function init() {
+    populatePurchaseMonthSelect();
     document.getElementById('numInstallmentsSelect').value = String(state.numInstallments);
     document.getElementById('applyVaultToInstallments').checked = state.applyVaultToInstallments;
+    document.getElementById('includeExpectedInSimulation').checked = state.includeExpectedInSimulation;
     document.getElementById('pauseDisney').checked = state.pauseDisney;
     document.getElementById('uberCar').checked = state.uberCar;
     document.getElementById('initialBalanceInput').value = formatPlainNumber(state.initialBalance);
     document.getElementById('severanceInput').value = formatPlainNumber(state.severance);
+    document.getElementById('totalCardLimitInput').value = formatPlainNumber(state.totalCardLimit);
+
+    updateKpiVisibilityForTab('pecas');
     renderPartsList();
+    renderBillsChart();
+    renderBillsList();
     renderVaultLogs();
     recalculateAll(true);
   }
 
-  initUI();
+  init();
 </script>
 </body>
 </html>
-```[cite: 13]
